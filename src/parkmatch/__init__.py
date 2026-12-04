@@ -8,7 +8,7 @@ Example::
     parkmatch.find_parks(table, states=["WA"], activities=["Hiking", "Camping"], max_fee=35)
 """
 
-from parkmatch.data import build_park_table, load_parks, load_visits, split_list
+from parkmatch.data import all_values, build_park_table, load_parks, load_visits, split_list
 from parkmatch.matcher import (
     compare_parks,
     explain_match,
@@ -21,6 +21,7 @@ from parkmatch.park_map import make_park_map, map_table
 __version__ = "0.1.0"
 
 __all__ = [
+    "all_values",
     "build_park_table",
     "compare_parks",
     "explain_match",

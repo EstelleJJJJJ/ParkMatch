@@ -12,3 +12,5 @@ dependencies:
   - pytest-cov
   - ruff
   - folium
+  - streamlit
+  - streamlit-folium

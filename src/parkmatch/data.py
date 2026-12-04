@@ -56,15 +56,33 @@ def build_park_table(year: int = 2025) -> pd.DataFrame:
     return parks.merge(one_year, on="park_code", how="left")
 
 
-def split_list(value) -> list[str]:
+def split_list(value, sep: str = "|") -> list[str]:
     """Turn a "|"-joined cell such as "Hiking|Camping" into a list.
 
     Args:
         value: The cell value. Empty cells (NaN) give an empty list.
+        sep: The separator, "|" for lists such as activities and "," for states.
 
     Returns:
         The items as a list of strings.
     """
     if pd.isna(value) or value == "":
         return []
-    return str(value).split("|")
+    return str(value).split(sep)
+
+
+def all_values(table: pd.DataFrame, column: str, sep: str = "|") -> list[str]:
+    """List every value used in a column, for example every activity, for the web page's lists.
+
+    Args:
+        table: The park table.
+        column: A column that holds joined lists, such as "activities" or "states".
+        sep: The separator used in that column, "|" for lists and "," for states.
+
+    Returns:
+        Each value once, in alphabetical order.
+    """
+    values = set()
+    for cell in table[column]:
+        values.update(split_list(cell, sep))
+    return sorted(values)

@@ -2,6 +2,8 @@
 
 import math
 
+import pandas as pd
+
 import parkmatch
 from parkmatch.data import split_list
 
@@ -37,3 +39,12 @@ def test_build_park_table_joins_visits():
 def test_split_list():
     assert split_list("Hiking|Camping") == ["Hiking", "Camping"]
     assert split_list(float("nan")) == []
+    assert split_list("WA,OR", sep=",") == ["WA", "OR"]
+
+
+def test_all_values():
+    table = pd.DataFrame(
+        {"states": ["WA,OR", "WA", "CA"], "activities": ["Hiking", "", "Boating|Hiking"]}
+    )
+    assert parkmatch.all_values(table, "states", sep=",") == ["CA", "OR", "WA"]
+    assert parkmatch.all_values(table, "activities") == ["Boating", "Hiking"]

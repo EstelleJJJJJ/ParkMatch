@@ -50,10 +50,12 @@ data.
 - **Uses:** the matcher's results.
 - **Side effects:** none.
 
-### 4. Web page (planned)
+### 4. Web page (`app.py`)
 
-- **What it does:** A simple page, probably made with Streamlit, where people pick filters
-  from lists and see the results, a park summary, a comparison and the map.
+- **What it does:** A Streamlit page where people pick filters from lists in the sidebar and
+  see the parks that fit with a reason for each, the same parks on the map and in a table, a
+  summary of one park, and a comparison of two or three parks. Clicking a dot on the map
+  picks that park for the summary.
 - **Inputs:** the user's choices from the page.
 - **Outputs:** tables, a map and park summaries on the page.
 - **Uses:** the data manager once when it starts, and the matcher and map for every search.
@@ -69,7 +71,7 @@ both into `src/parkmatch/data/`. The download steps are in `src/parkmatch/data/R
 
 UC1, finding parks that match what someone likes:
 
-1. The web page (for now, a Python session) calls `build_park_table()`.
+1. The web page (`app.py`) calls `build_park_table()`.
 2. The data manager reads `parks.csv` and `visits.csv`, joins them on `park_code`, and returns the table.
 3. The user's choices go to `find_parks(table, states=..., activities=..., amenities=..., max_fee=..., needs_campground=...)`.
 4. The matcher filters the table, scores each park, calls `explain_match` for each one, and sorts the result.
@@ -93,6 +95,6 @@ UC3, comparing parks side by side:
 | 4 | Continuous integration (ruff and pytest on GitHub Actions) | done |
 | 5 | Technology review: compare map libraries | done (December 1) |
 | 6 | Map component and its tests | done |
-| 7 | Web page | by December 1 |
+| 7 | Web page | done |
 | 8 | Clean up the docs and the README | by December 8 |
 | 9 | Final presentation | December 16 |
