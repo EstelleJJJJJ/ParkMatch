@@ -30,7 +30,8 @@ Homepage = "https://github.com/EstelleJJJJJ/ParkMatch"
 Issues = "https://github.com/EstelleJJJJJ/ParkMatch/issues"
 
 [project.optional-dependencies]
-dev = ["pytest", "pytest-cov", "ruff"]
+app = ["streamlit>=1.40", "streamlit-folium>=0.20"]
+dev = ["pytest", "pytest-cov", "ruff", "streamlit>=1.40", "streamlit-folium>=0.20"]
 
 [tool.setuptools]
 package-dir = { "" = "src" }

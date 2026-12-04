@@ -60,6 +60,18 @@ North Cascades National Park          1.0    Has Hiking and Camping; free entran
 
 There's a longer example in [examples/find_parks_example.py](examples/find_parks_example.py).
 
+## Web page
+
+The web page puts our use cases together: pick filters in the sidebar, see the parks that fit
+in a list and on a map, look up one park, and compare a few side by side.
+
+```
+streamlit run app.py
+```
+
+It needs Streamlit and streamlit-folium. Both come with `pip install -e ".[dev]"`, or use
+`pip install -e ".[app]"` if you only want the page.
+
 ## What's in the repository
 
 ```
@@ -70,6 +82,7 @@ src/parkmatch/       the package: data.py loads and joins the data, matcher.py s
 test/                tests, run with pytest
 examples/            an example script
 scripts/             build_data.py, only used to refresh the data
+app.py               the web page, run with streamlit run app.py
 conda.yaml           the conda environment
 ```
 
