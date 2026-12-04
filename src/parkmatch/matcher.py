@@ -104,7 +104,12 @@ def find_parks(
 
     Returns:
         The matching rows with two extra columns, match_score and match_reasons.
+
+    Raises:
+        ValueError: If max_fee is negative.
     """
+    if max_fee is not None and max_fee < 0:
+        raise ValueError(f"max_fee can't be negative, but it was {max_fee}.")
     keep = pd.Series(True, index=table.index)
     if states:
         wanted_states = {state.upper() for state in states}
