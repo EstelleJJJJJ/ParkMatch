@@ -35,6 +35,11 @@ def test_max_fee_leaves_out_unknown_fees(table):
     assert set(matcher.find_parks(table, max_fee=20)["park_code"]) == {"bbbb", "dddd"}
 
 
+def test_negative_fee_is_an_error(table):
+    with pytest.raises(ValueError):
+        matcher.find_parks(table, max_fee=-5)
+
+
 def test_needs_campground(table):
     assert "cccc" not in set(matcher.find_parks(table, needs_campground=True)["park_code"])
 
