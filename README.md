@@ -65,7 +65,8 @@ There's a longer example in [examples/find_parks_example.py](examples/find_parks
 ```
 design/              user stories and use cases
 docs/                functional and component specifications
-src/parkmatch/       the package: data.py loads and joins the data, matcher.py searches and compares
+src/parkmatch/       the package: data.py loads and joins the data, matcher.py searches and compares,
+                     park_map.py draws the map
 test/                tests, run with pytest
 examples/            an example script
 scripts/             build_data.py, only used to refresh the data

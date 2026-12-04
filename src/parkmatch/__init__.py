@@ -16,6 +16,7 @@ from parkmatch.matcher import (
     park_summary,
     search_parks,
 )
+from parkmatch.park_map import make_park_map, map_table
 
 __version__ = "0.1.0"
 
@@ -26,6 +27,8 @@ __all__ = [
     "find_parks",
     "load_parks",
     "load_visits",
+    "make_park_map",
+    "map_table",
     "park_summary",
     "search_parks",
     "split_list",
