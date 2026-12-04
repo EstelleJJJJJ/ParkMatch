@@ -28,6 +28,7 @@ def make_park_map(table: pd.DataFrame) -> folium.Map:
     for _, park in table.iterrows():
         if pd.isna(park["latitude"]) or pd.isna(park["longitude"]):
             continue
+        # escape() keeps names like "Rock & River Park" from breaking the popup's HTML.
         name = escape(park["full_name"])
         link = escape(park["url"])
         popup = f'<b>{name}</b><br><a href="{link}" target="_blank">NPS page</a>'
@@ -52,5 +53,8 @@ def map_table(table: pd.DataFrame) -> pd.DataFrame:
         A table with the columns Park, States and NPS page, with one row for every park,
         including parks that are not on the map.
     """
-    columns = {"full_name": "Park", "states": "States", "url": "NPS page"}
-    return table[list(columns)].rename(columns=columns).reset_index(drop=True)
+    rows = table[["full_name", "states", "url"]]
+    rows = rows.rename(
+        columns={"full_name": "Park", "states": "States", "url": "NPS page"}
+    )
+    return rows.reset_index(drop=True)

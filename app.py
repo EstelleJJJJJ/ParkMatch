@@ -27,6 +27,11 @@ def load_table():
     return parkmatch.build_park_table()
 
 
+def code_for(hits, name):
+    """Find a park's code from its name."""
+    return hits.loc[hits["full_name"] == name, "park_code"].iloc[0]
+
+
 def fee_words(fee):
     """Write a fee as "$15", "free" or "unknown"."""
     if pd.isna(fee):
@@ -36,15 +41,22 @@ def fee_words(fee):
     return f"${fee:g}"
 
 
+def visits_words(visits):
+    """Write a visit count as "3,584,187" or "unknown"."""
+    if pd.isna(visits):
+        return "unknown"
+    return f"{int(visits):,}"
+
+
 def readable(comparison):
-    """Show the comparison with park names on top and fees and visits in words."""
-    shown = comparison.astype(object)
+    """Make the comparison easier to read: park names on top, fees and visits in words."""
+    # Turn every cell into text, so numbers and words can sit in the same column.
+    shown = comparison.fillna("unknown").astype(str)
     shown.columns = list(comparison.loc["full_name"])
     shown.loc["entrance_fee"] = [fee_words(fee) for fee in comparison.loc["entrance_fee"]]
-    shown.loc["visits"] = [
-        "unknown" if pd.isna(visits) else f"{int(visits):,}" for visits in comparison.loc["visits"]
-    ]
-    return shown.drop(index="full_name").rename(index=ROW_NAMES).astype(str)
+    shown.loc["visits"] = [visits_words(visits) for visits in comparison.loc["visits"]]
+    shown = shown.drop(index="full_name")
+    return shown.rename(index=ROW_NAMES)
 
 
 table = load_table()
@@ -54,10 +66,13 @@ st.write("Find U.S. National Park System sites that fit what you like.")
 # Use case 1: pick what you want in the sidebar and see the parks that fit.
 with st.sidebar:
     st.header("What are you looking for?")
-    states = st.multiselect("States", parkmatch.all_values(table, "states", sep=","))
-    activities = st.multiselect("Activities", parkmatch.all_values(table, "activities"))
+    state_list = parkmatch.all_values(table, "states", sep=",")
+    activity_list = parkmatch.all_values(table, "activities")
+    facility_list = parkmatch.all_values(table, "amenities")
+    states = st.multiselect("States", state_list, key="states")
+    activities = st.multiselect("Activities", activity_list, key="activities")
     amenities = st.multiselect(
-        "Facilities, including accessibility", parkmatch.all_values(table, "amenities")
+        "Facilities, including accessibility", facility_list, key="facilities"
     )
     max_fee = None
     if st.checkbox("Set a highest entrance fee"):
@@ -99,11 +114,14 @@ with st.expander("The same parks as a table, for anyone who can't use the map"):
 # Use case 2: look up one park.
 st.header("Look up one park")
 names = list(hits["full_name"])
-clicked_name = clicked.get("last_object_clicked_tooltip") if clicked else None
-start = names.index(clicked_name) if clicked_name in names else 0
+clicked_name = None
+if clicked:
+    clicked_name = clicked.get("last_object_clicked_tooltip")
+start = 0
+if clicked_name in names:
+    start = names.index(clicked_name)
 name = st.selectbox("Park", names, index=start)
-code = hits.loc[hits["full_name"] == name, "park_code"].iloc[0]
-summary = parkmatch.park_summary(table, code)
+summary = parkmatch.park_summary(table, code_for(hits, name))
 
 st.subheader(summary["name"])
 facts = [
@@ -122,7 +140,7 @@ st.markdown(f"[Official NPS page]({summary['url']})")
 
 # Use case 3: compare a few parks side by side.
 st.header("Compare parks")
-picked = st.multiselect("Pick two or three parks", names, max_selections=3)
+picked = st.multiselect("Pick two or three parks", names, max_selections=3, key="compare")
 if len(picked) >= 2:
-    codes = [hits.loc[hits["full_name"] == park, "park_code"].iloc[0] for park in picked]
+    codes = [code_for(hits, park) for park in picked]
     st.table(readable(parkmatch.compare_parks(table, codes)))
