@@ -16,6 +16,7 @@ authors = [
   {name="Yuxia Liang", email="zl1212@uw.edu"},
 ]
 dependencies = [
+    "folium>=0.20",
     "numpy>=1.25",
     "pandas>=2.2",
 ]

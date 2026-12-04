@@ -38,12 +38,13 @@ data.
 - **Uses:** the data manager's table, which is passed in as an argument.
 - **Side effects:** none.
 
-### 3. Map (planned, after the technology review)
+### 3. Map (`src/parkmatch/park_map.py`)
 
-- **What it does:** Shows a set of parks as markers on an interactive map, with a popup for
-  each, and returns the same parks as a plain table for people who can't use the map.
-- **Inputs:** a DataFrame from `find_parks` or the data manager, with `latitude` and
-  `longitude`.
+- **What it does:** `make_park_map` shows a set of parks as dots on an interactive map, with
+  a popup for each, and `map_table` returns the same parks as a plain table for people who
+  can't use the map. Parks without a location are left off the map but stay in the table.
+- **Inputs:** a DataFrame from `find_parks` or the data manager, with `full_name`, `states`,
+  `url`, `latitude` and `longitude`.
 - **Outputs:** a folium map and a DataFrame. We compared folium, Plotly and pydeck for our
   technology review and picked folium, because a click on a park shows its name and link.
 - **Uses:** the matcher's results.
@@ -90,8 +91,8 @@ UC3, comparing parks side by side:
 | 2 | Functional and component specifications | done |
 | 3 | Data files, data manager and matcher, with tests | done |
 | 4 | Continuous integration (ruff and pytest on GitHub Actions) | done |
-| 5 | Technology review: compare map libraries | slides ready, talk date moved |
-| 6 | Map component and its tests | after the review |
+| 5 | Technology review: compare map libraries | done (December 1) |
+| 6 | Map component and its tests | done |
 | 7 | Web page | by December 1 |
 | 8 | Clean up the docs and the README | by December 8 |
 | 9 | Final presentation | December 16 |
