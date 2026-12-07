@@ -77,7 +77,7 @@ It needs Streamlit and streamlit-folium. Both come with `pip install -e ".[dev]"
 
 ```
 design/              user stories, use cases and our technology review slides
-docs/                functional and component specifications
+docs/                functional and component specifications, and our final presentation
 src/parkmatch/       the package: data.py loads and joins the data, matcher.py searches and compares,
                      park_map.py draws the map
 test/                tests, run with pytest
