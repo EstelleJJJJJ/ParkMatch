@@ -1,8 +1,7 @@
 # Component specification
 
-We kept the design small. Two components are built (the data manager and the matcher), two
-are planned (the map and the web page), and there's one helper script for refreshing the
-data.
+We kept the design small: four components (the data manager, the matcher, the map and the
+web page) and one helper script for refreshing the data.
 
 ## Software components
 
@@ -96,5 +95,5 @@ UC3, comparing parks side by side:
 | 5 | Technology review: compare map libraries | done (December 1) |
 | 6 | Map component and its tests | done |
 | 7 | Web page | done |
-| 8 | Clean up the docs and the README | by December 8 |
+| 8 | Clean up the docs and the README | done |
 | 9 | Final presentation | December 16 |
