@@ -9,8 +9,8 @@ facilities, a budget) means opening a lot of pages.
 
 ParkMatch puts the National Park Service's own data into one table and lets people filter
 it, look at one park, and compare a few parks side by side. Every result comes with a short
-reason, so people can see why a park showed up. Right now it's a small Python package. We
-plan to add a map and a simple web page on top of it later in the quarter.
+reason, so people can see why a park showed up. It's a small Python package with a web page
+on top, where people pick their filters from lists and see the parks on a map.
 
 ## User profile
 
@@ -108,11 +108,11 @@ Here is a short version of each.
 2. System: shows one table with one column per park and the same details in each row.
 3. User: removes or adds a park and compares again.
 
-**UC4 See parks on a map (planned)**
+**UC4 See parks on a map**
 
 (a) Objective: choose parks by where they are.
 
 (b) Interactions:
 1. User: opens the map after a UC1 search or for one state.
 2. System: shows one marker per park with a popup, and the same parks in a plain table.
-3. User: clicks a marker or a table row to open the park (UC2).
+3. User: clicks a marker to open the park's summary (UC2), or reads the same parks in the table.

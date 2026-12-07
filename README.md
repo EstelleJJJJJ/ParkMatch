@@ -12,7 +12,8 @@ Washington, Autumn 2026).
 
 People planning a trip who don't know the park system well, such as first-time visitors,
 families, campers and people who need accessible facilities. They use websites and map apps,
-not Python. For now the package is used from Python; a map and a web page are planned.
+not Python, so they use the web page (`streamlit run app.py`). People who know Python can
+also use the package directly.
 
 ## Data
 
@@ -75,8 +76,8 @@ It needs Streamlit and streamlit-folium. Both come with `pip install -e ".[dev]"
 ## What's in the repository
 
 ```
-design/              user stories and use cases
-docs/                functional and component specifications
+design/              user stories, use cases and our technology review slides
+docs/                functional and component specifications, and our final presentation
 src/parkmatch/       the package: data.py loads and joins the data, matcher.py searches and compares,
                      park_map.py draws the map
 test/                tests, run with pytest
@@ -93,16 +94,14 @@ GitHub Actions runs `ruff check .` and `pytest` on every push and pull request.
 The project idea came from Peiyan and Zitong, and the four of us worked out the users, use cases
 and design together in our team discussions.
 
-| Name | GitHub | So far | Looks after from now on |
+| Name | GitHub | What they did | Looks after |
 |---|---|---|---|
-| Yucheng Jiang | @EstelleJJJJJ | repository setup and renaming, user story template, two more user stories, removed duplicate user stories, UC4 use case and map component issues | [UC4](https://github.com/EstelleJJJJJ/ParkMatch/issues/11): see parks on a map |
-| Peiyan Xie | @peiyax | project idea (with Zitong), the first 30 user stories, removed the extra user_cases.md, UC2 use case issue, README update for the new name | [UC2](https://github.com/EstelleJJJJJ/ParkMatch/issues/15): look up one park |
-| Zitong Ren | @ari11a | project idea (with Peiyan), src folder in the class git exercise, removed duplicate user stories, UC3 use case issue, UC3 parts of the component issues and the component spec, authors and dependencies in pyproject.toml, conda.yaml | [UC3](https://github.com/EstelleJJJJJ/ParkMatch/issues/12): compare parks side by side |
-| Esa Liang | @zl1212-ship-it | use cases, specs and package (with tests and CI) written up from our team discussions, UC1 use case and first component issues | [UC1](https://github.com/EstelleJJJJJ/ParkMatch/issues/14): find parks that match what I like |
+| Yucheng Jiang | @EstelleJJJJJ | repository setup and renaming, user story template, two more user stories, removed duplicate user stories, UC4 use case and map component issues, part of the technology review talk | [UC4](https://github.com/EstelleJJJJJ/ParkMatch/issues/11): see parks on a map |
+| Peiyan Xie | @peiyax | project idea (with Zitong), the first 30 user stories, removed the extra user_cases.md, UC2 use case issue, README update for the new name, technology review slides in `design/`, part of the technology review talk | [UC2](https://github.com/EstelleJJJJJ/ParkMatch/issues/15): look up one park |
+| Zitong Ren | @ari11a | project idea (with Peiyan), src folder in the class git exercise, removed duplicate user stories, UC3 use case issue, UC3 parts of the component issues and the component spec, authors and dependencies in pyproject.toml, conda.yaml, part of the technology review talk | [UC3](https://github.com/EstelleJJJJJ/ParkMatch/issues/12): compare parks side by side |
+| Esa Liang | @zl1212-ship-it | use cases, specs and package (with tests and CI) written up from our team discussions, UC1 use case and first component issues, the map and the web page, part of the technology review talk | [UC1](https://github.com/EstelleJJJJJ/ParkMatch/issues/14): find parks that match what I like |
 
-From now on each of us looks after one use case: its issue, its code and tests, and its part
-of the docs. We each present our own use case in our talks, look after the shared parts (the
-data, the web page and CI) together, and review each other's pull requests.
+Each of us looks after one use case and presents it in the final presentation.
 
 ## License
 
