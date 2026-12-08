@@ -45,7 +45,7 @@ def test_compare_parks_edge():
     reviewer: EstelleJJJJJ
     category: edge test
     """
-    try: 
+    try:
         compare_parks(table,["a","invalid"])
     except ValueError:
         return
