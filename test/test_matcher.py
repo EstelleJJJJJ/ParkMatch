@@ -77,6 +77,11 @@ def test_compare_parks(table):
         matcher.compare_parks(table, ["aaaa", "zzzz"])
 
 
+def test_compare_parks_needs_two_parks(table):
+    with pytest.raises(ValueError, match="at least two"):
+        matcher.compare_parks(table, ["aaaa"])
+
+
 def test_search_parks(table):
     assert list(matcher.search_parks(table, "LAKE")["park_code"]) == ["bbbb"]
     assert matcher.search_parks(table, "nothing like this").empty
