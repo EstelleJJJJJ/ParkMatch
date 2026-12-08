@@ -24,6 +24,7 @@ def test_compare_parks_smoke():
     """
     result = compare_parks(table, ["a", "b"])
     assert not result.empty
+    assert result.columns.tolist() == ["a", "b"]
 
 
 def test_compare_parks_one_shot():
@@ -68,4 +69,4 @@ def test_compare_parks_pattern():
 
     for codes in selections:
         result = compare_parks(table, codes)
-    assert result.columns.tolist() == codes
+        assert result.columns.tolist() == codes
