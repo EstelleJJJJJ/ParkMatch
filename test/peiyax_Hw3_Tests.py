@@ -62,3 +62,4 @@ def test_uc2_pattern_case():
     for text in ["park", "PARK", "Park", "pArK"]:
         result = parkmatch.search_parks(table, text)
         assert list(result["park_code"]) == ["aaaa", "cccc"]
+        
