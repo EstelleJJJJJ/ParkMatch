@@ -1,7 +1,9 @@
 """HW3 tests for UC2: search for and look up one park."""
+
 import pandas as pd
 
 import parkmatch
+
 
 def small_table():
     """Three made-up parks for name-search tests."""
@@ -11,6 +13,7 @@ def small_table():
             "full_name": ["Alpha Park", "Bravo Lake", "Charlie Park"],
         }
     )
+
 
 def test_uc2_smoke():
     """
@@ -26,6 +29,7 @@ def test_uc2_smoke():
     assert isinstance(summary, dict)
     assert "name" in summary and "url" in summary
 
+
 def test_uc2_one_shot():
     """
     author: peiyax
@@ -36,6 +40,7 @@ def test_uc2_one_shot():
     assert list(result["park_code"]) == ["bbbb"]
     assert list(result["full_name"]) == ["Bravo Lake"]
 
+
 def test_uc2_edge_no_match():
     """
     author: peiyax
@@ -44,6 +49,7 @@ def test_uc2_edge_no_match():
     """
     result = parkmatch.search_parks(small_table(), "Nonexistent")
     assert result.empty
+
 
 def test_uc2_pattern_case():
     """
@@ -56,4 +62,3 @@ def test_uc2_pattern_case():
     for text in ["park", "PARK", "Park", "pArK"]:
         result = parkmatch.search_parks(table, text)
         assert list(result["park_code"]) == ["aaaa", "cccc"]
-        
