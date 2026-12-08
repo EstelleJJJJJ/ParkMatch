@@ -38,7 +38,7 @@ def test_map_one_shot():
             "longitude": [-123.6],
         })
   
-    # create the map based on the table 
+    # create the map based on the table
     map_result = park_map.make_park_map(table)
     # text info of the map
     map_text = map_result.get_root().render()
@@ -58,12 +58,12 @@ def test_map_edge():
         {   "full_name": ["Unknown Location Park"],
             "states": ["WA"],
             "url": ["https://example.org/unknown"],
-            # if there is no coordinates of the park -- no map, only table 
+            # if there is no coordinates of the park -- no map, only table
             "latitude": [float("nan")],
             "longitude": [float("nan")],
         })
 
-    # create the map based on the table 
+    # create the map based on the table
     map_result = park_map.make_park_map(table)
     # text info of the map
     map_text = map_result.get_root().render()
@@ -94,7 +94,7 @@ def test_map_pattern():
             "latitude": [47.0, 45.0],
             "longitude": [-120.0, -122.0],
         })
-    # convert parks to table 
+    # convert parks to table
     shown_parks = park_map.map_table(parks)
     # expecte table contains the park names 
     expected_names = {"Alpha Park", "Bravo Park"}
