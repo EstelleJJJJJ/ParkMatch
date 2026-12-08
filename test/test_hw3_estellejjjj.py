@@ -37,7 +37,6 @@ def test_map_one_shot():
             "latitude": [47.8],
             "longitude": [-123.6],
         })
-  
     # create the map based on the table
     map_result = park_map.make_park_map(table)
     # text info of the map
@@ -82,7 +81,7 @@ def test_map_pattern():
     reviewer: ari11a
     category: pattern test
     """
-    # choose multiple parks to test the general rule 
+    # choose multiple parks to test the general rule
     # we expect the table and the map contains the same parks
     parks = pd.DataFrame(
         {   "full_name": ["Alpha Park", "Bravo Park"],
@@ -96,9 +95,9 @@ def test_map_pattern():
         })
     # convert parks to table
     shown_parks = park_map.map_table(parks)
-    # expecte table contains the park names 
+    # expecte table contains the park names
     expected_names = {"Alpha Park", "Bravo Park"}
-    # actual names in the table without any order 
+    # actual names in the table without any order
     actual_names = set(shown_parks["Park"])
     # Check that the table contains the same parks as the input.
     assert actual_names == expected_names
