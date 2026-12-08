@@ -150,8 +150,11 @@ def compare_parks(table, codes) -> pd.DataFrame:
         A DataFrame with the parks as columns and their details as rows.
 
     Raises:
-        ValueError: If a park code is not in the table.
+        ValueError: If a park code is not in the table or fewer than 2 parks were selected.
     """
+    if len(codes) < 2:
+        raise ValueError("Please select at least two parks.")
+
     unknown = [code for code in codes if code not in set(table["park_code"])]
     if unknown:
         raise ValueError(f"Unknown park code: {', '.join(unknown)}")
