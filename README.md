@@ -12,8 +12,8 @@ Washington, Autumn 2026).
 
 People planning a trip who don't know the park system well, such as first-time visitors,
 families, campers and people who need accessible facilities. They use websites and map apps,
-not Python, so they use the web page (`streamlit run app.py`). People who know Python can
-also use the package directly.
+not Python, so they use the web page at https://parkmatch.streamlit.app. People who know Python
+can also use the package directly.
 
 ## Data
 
@@ -65,6 +65,9 @@ There's a longer example in [examples/find_parks_example.py](examples/find_parks
 
 The web page puts our use cases together: pick filters in the sidebar, see the parks that fit
 in a list and on a map, look up one park, and compare a few side by side.
+
+It's online at https://parkmatch.streamlit.app, so you can open it without installing anything. If
+nobody has opened it for a while, it takes about a minute to wake up. To run it on your own computer:
 
 ```
 streamlit run app.py
