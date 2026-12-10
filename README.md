@@ -103,6 +103,8 @@ and design together in our team discussions.
 
 Each of us looks after one use case and presents it in the final presentation. We made the final presentation slides together.
 
+## How generative AI was used in developing the project
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
