@@ -85,6 +85,7 @@ examples/            an example script
 scripts/             build_data.py, only used to refresh the data
 app.py               the web page, run with streamlit run app.py
 conda.yaml           the conda environment
+requirements.txt     what Streamlit Community Cloud installs to put the web page online
 ```
 
 GitHub Actions runs `ruff check .` and `pytest` on every push and pull request.
