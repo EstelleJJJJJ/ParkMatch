@@ -48,31 +48,39 @@ def test_map_one_shot():
 
 def test_map_edge():
     """
-    Check that a park without coordinates is not shown on the map.
+    Check that a park without coordinates is not shown on the map, added a park with valid coordinates to the edge test for reference.
     author: EstelleJJJJJ
     reviewer: ari11a
     category: edge test
     """
     table = pd.DataFrame(
-        {   "full_name": ["Unknown Location Park"],
-            "states": ["WA"],
-            "url": ["https://example.org/unknown"],
-            # if there is no coordinates of the park -- no map, only table
-            "latitude": [float("nan")],
-            "longitude": [float("nan")],
-        })
-
+    {       "full_name": [
+            "Unknown Location Park",
+            "Olympic National Park",
+        ],
+        "states": ["WA", "WA"],
+        "url": [
+            "https://example.org/unknown",
+            "https://example.org/olympic",
+        ],
+        "latitude": [float("nan"), 47.8],
+        "longitude": [float("nan"), -123.6],
+    })
     # create the map based on the table
     map_result = park_map.make_park_map(table)
     # text info of the map
     map_text = map_result.get_root().render()
     # create the table shown to the user
-    table_result = park_map.map_table(table)
-    # the park should not be shown on the map
+    
+    # the park without coordinates should not be on the map
     assert "Unknown Location Park" not in map_text
-    # the park should still be kept in the table
-    assert "Unknown Location Park" in table_result["Park"].tolist()
-
+    # the park with valid coordinates should be on the map
+    assert "Olympic National Park" in map_text
+    # both should still be in the table
+    assert set(table_result["Park"]) == {
+        "Unknown Location Park",
+        "Olympic National Park",
+    }
 
 def test_map_pattern():
     """
@@ -101,3 +109,5 @@ def test_map_pattern():
     actual_names = set(shown_parks["Park"])
     # Check that the table contains the same parks as the input.
     assert actual_names == expected_names
+    # check that the output has the same number of rows as the input
+    assert len(shown_parks) == len(parks)
