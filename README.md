@@ -101,7 +101,7 @@ and design together in our team discussions.
 | Zitong Ren | @ari11a | project idea (with Peiyan), src folder in the class git exercise, removed duplicate user stories, UC3 use case issue, UC3 parts of the component issues and the component spec, authors and dependencies in pyproject.toml, conda.yaml, part of the technology review talk, homework 3 tests for comparing parks, the check that a comparison needs at least two parks | [UC3](https://github.com/EstelleJJJJJ/ParkMatch/issues/12): compare parks side by side |
 | Esa Liang | @zl1212-ship-it | use cases, specs and package (with tests and CI) written up from our team discussions, UC1 use case and first component issues, the map and the web page, part of the technology review talk, homework 3 tests for finding parks | [UC1](https://github.com/EstelleJJJJJ/ParkMatch/issues/14): find parks that match what I like |
 
-Each of us looks after one use case and presents it in the final presentation. We made the final presentation slides together.
+Each of us looks after one use case. We made the final presentation slides together, and each of us presents part of the talk.
 
 ## How generative AI was used in developing the project
 
