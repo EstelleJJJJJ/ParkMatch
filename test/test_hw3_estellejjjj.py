@@ -48,7 +48,8 @@ def test_map_one_shot():
 
 def test_map_edge():
     """
-    Check that a park without coordinates is not shown on the map, added a park with valid coordinates to the edge test for reference.
+    Check that a park without coordinates is not shown on the map;
+    added a park with valid coordinates to the edge test for reference.
     author: EstelleJJJJJ
     reviewer: ari11a
     category: edge test
@@ -71,7 +72,7 @@ def test_map_edge():
     # text info of the map
     map_text = map_result.get_root().render()
     # create the table shown to the user
-    
+    table_result = park_map.map_table(table)
     # the park without coordinates should not be on the map
     assert "Unknown Location Park" not in map_text
     # the park with valid coordinates should be on the map
