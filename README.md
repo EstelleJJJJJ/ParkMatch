@@ -100,10 +100,10 @@ The web page puts our use cases together in three tabs:
 It's online at https://parkmatch.streamlit.app, so you can open it without installing anything. If
 nobody has opened it for a while, it takes about a minute to wake up.
 
-A redesigned version of the page, built from this package's data, is online at
-https://zl1212-ship-it.github.io/parkmatch-app/ (source: https://github.com/zl1212-ship-it/parkmatch-app).
-It adds a three-question finder, crowd calendars from NPS monthly visit counts and a page for
-comparing parks side by side.
+A second version of the page, made with plain HTML and JavaScript instead of Streamlit, is online
+at https://zl1212-ship-it.github.io/parkmatch-app/ (source:
+https://github.com/zl1212-ship-it/parkmatch-app). It uses this package's data and the same
+matching rules.
 
 To run the Streamlit page on your own computer:
 
