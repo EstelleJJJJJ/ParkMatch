@@ -36,7 +36,7 @@ def test_max_fee_leaves_out_unknown_fees(table):
 
 
 def test_negative_fee_is_an_error(table):
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="max_fee can't be negative, but it was -5"):
         matcher.find_parks(table, max_fee=-5)
 
 
@@ -73,7 +73,7 @@ def test_compare_parks(table):
     comparison = matcher.compare_parks(table, ["aaaa", "bbbb"])
     assert list(comparison.columns) == ["aaaa", "bbbb"]
     assert comparison.loc["campgrounds", "aaaa"] == 3
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Unknown park code: zzzz"):
         matcher.compare_parks(table, ["aaaa", "zzzz"])
 
 
@@ -92,7 +92,7 @@ def test_park_summary(table):
     assert summary["activities"] == ["Hiking"]
     assert summary["fee"] == "entrance fee unknown"
     assert summary["designation"] is None and summary["visits"] is None
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Unknown park code: zzzz"):
         matcher.park_summary(table, "zzzz")
 
 
