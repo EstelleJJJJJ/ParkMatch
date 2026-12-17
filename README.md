@@ -87,8 +87,15 @@ There's a longer example in [examples/find_parks_example.py](examples/find_parks
 
 ## Web page
 
-The web page puts our use cases together: pick filters in the sidebar, see the parks that fit
-in a list and on a map, look up one park, and compare a few side by side.
+The web page puts our use cases together in three tabs:
+
+- **Plan a trip:** answer three questions (scenery, what to do, when to go) and see the parks
+  that fit as photo cards, with the checks each one passes and its crowds by month. Press
+  Details on a card for the sweet spot, the busiest and quietest months, and more about the park.
+- **Search all parks:** pick states, activities, facilities, a highest fee or a campground, then
+  see the parks that fit in a list and on a map, and look at one park up close.
+- **Compare:** line up two or three parks. Green marks the lowest fee, the most campgrounds and
+  the fewest visits.
 
 It's online at https://parkmatch.streamlit.app, so you can open it without installing anything. If
 nobody has opened it for a while, it takes about a minute to wake up. To run it on your own computer:
@@ -97,8 +104,9 @@ nobody has opened it for a while, it takes about a minute to wake up. To run it 
 streamlit run app.py
 ```
 
-It needs Streamlit and streamlit-folium. Both come with `pip install -e ".[dev]"`, or use
-`pip install -e ".[app]"` if you only want the page.
+It needs Streamlit (1.68 or newer), streamlit-folium and Altair. They come with
+`pip install -e ".[dev]"`, or use `pip install -e ".[app]"` if you only want the page. The colors
+and fonts are in `.streamlit/config.toml`.
 
 ## What's in the repository
 
@@ -112,6 +120,7 @@ test/                tests, run with pytest
 examples/            an example script
 scripts/             build_data.py, only used to refresh the data
 app.py               the web page, run with streamlit run app.py
+.streamlit/          config.toml, the web page's colors and fonts
 conda.yaml           the conda environment
 requirements.txt     what Streamlit Community Cloud installs to put the web page online
 ```
