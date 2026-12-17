@@ -45,43 +45,25 @@ def test_map_one_shot():
     assert "Olympic National Park" in map_text
 
 
-
 def test_map_edge():
     """
-    Check that a park without coordinates is not shown on the map;
-    added a park with valid coordinates to the edge test for reference.
+    Check that a missing latitude column raises a KeyError with the expected error message.
     author: EstelleJJJJJ
     reviewer: ari11a
     category: edge test
     """
+    # Create a park table without the required latitude column
     table = pd.DataFrame(
-    {       "full_name": [
-            "Unknown Location Park",
-            "Olympic National Park",
-        ],
-        "states": ["WA", "WA"],
-        "url": [
-            "https://example.org/unknown",
-            "https://example.org/olympic",
-        ],
-        "latitude": [float("nan"), 47.8],
-        "longitude": [float("nan"), -123.6],
-    })
-    # create the map based on the table
-    map_result = park_map.make_park_map(table)
-    # text info of the map
-    map_text = map_result.get_root().render()
-    # create the table shown to the user
-    table_result = park_map.map_table(table)
-    # the park without coordinates should not be on the map
-    assert "Unknown Location Park" not in map_text
-    # the park with valid coordinates should be on the map
-    assert "Olympic National Park" in map_text
-    # both should still be in the table
-    assert set(table_result["Park"]) == {
-        "Unknown Location Park",
-        "Olympic National Park",
-    }
+        {   "full_name": ["Olympic National Park"],
+            "states": ["WA"],
+            "url": ["https://example.org/olympic"],
+            "longitude": [-123.6],
+        })
+    # latitude is missing, so we expect a KeyError
+    with pytest.raises(KeyError) as error:
+        park_map.make_park_map(table)
+    # Check that the error message
+    assert str(error.value) == "'latitude'"
 
 def test_map_pattern():
     """
