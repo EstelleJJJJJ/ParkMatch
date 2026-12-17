@@ -1,5 +1,6 @@
 import folium
 import pandas as pd
+import pytest
 from parkmatch import park_map
 
 def test_map_smoke():
