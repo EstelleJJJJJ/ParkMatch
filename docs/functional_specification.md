@@ -53,7 +53,9 @@ This data has one row per park and no time dimension.
 **2. NPS Visitor Use Statistics** (data package for 2025, doi:10.57830/2317666). It's a 72 MB
 CSV with the columns `UnitCode`, `Year`, `Month`, `Statistic` and `Value`, with one row per
 park, month and type of count from 1979 to 2025. We use recreation visits (`TRV`), add the
-months up into yearly totals, and keep 2016 to 2025.
+months up into yearly totals, and keep 2016 to 2025. We also keep the months: for each park
+and month we average the visits over 2022 to 2025 (recent, normal years after the 2020 and
+2021 closures). That gives every counted park a twelve-month crowd calendar for "when to go".
 
 The two sources have different shapes: the API is one row per park, while the statistics are
 monthly numbers over many years. That's the "different granularity" part of the project.
@@ -68,9 +70,10 @@ What the data doesn't tell us:
 - **Some visits.** 82 parks, mostly trails and affiliated areas, have no visitor statistics,
   so their visits are NaN.
 - **Trails.** There's no trail table, so no trail length, elevation or difficulty.
-- **Today's conditions.** Visits are yearly totals and don't say how crowded a park is now.
+- **Today's conditions.** Visits are yearly totals and monthly averages. They show the usual
+  busy and quiet months, not how crowded a park is today.
 
-A small script turns the downloads into two CSV files that ship with the package, so nobody
+A small script turns the downloads into three CSV files that ship with the package, so nobody
 needs an API key to use it.
 
 ## Use cases
@@ -116,3 +119,28 @@ Here is a short version of each.
 1. User: opens the map after a UC1 search or for one state.
 2. System: shows one marker per park with a popup, and the same parks in a plain table.
 3. User: clicks a marker to open the park's summary (UC2), or reads the same parks in the table.
+
+**UC5 Know when to go**
+
+(a) Objective: pick a month that is still a good time to visit, with fewer people.
+
+(b) Interactions:
+1. User: opens a park.
+2. System: shows the average visits for each month, marks the busiest and quietest months,
+   and names a sweet spot: the least busy month that still has at least 40% of the peak's
+   visits, leaving out the two busiest months.
+3. User: picks a month, or picks a season in the finder (UC6).
+
+**UC6 Find parks in three questions**
+
+(a) Objective: get good matches fast, without knowing park names or NPS terms.
+
+(b) Interactions:
+1. User: picks the scenery they want (mountains, coast, desert, forest), what they'd like to
+   do, a season, and needs such as fewer crowds, free entry, accessible facilities or a
+   program for kids.
+2. System: turns each choice into a check, scores every park by the share of checks it
+   passes, and leaves out parks that pass none.
+3. System: lists the best matches first (nature sites first when scenery was picked, then the
+   most visited), and shows which checks each park passes and misses.
+4. User: opens a park (UC2, UC5) or compares a few (UC3).
