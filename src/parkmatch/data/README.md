@@ -1,12 +1,13 @@
 # Data files
 
-These two files ship with the package, so nobody needs an API key to use it. They were built
+These three files ship with the package, so nobody needs an API key to use it. They were built
 on 2026-11-05.
 
 | File | Source | Rows |
 |---|---|---|
 | `parks.csv` | NPS API: `parks`, `campgrounds`, `amenities/parksplaces`, `feespasses` | 475 parks |
 | `visits.csv` | NPS Visitor Use Statistics, recreation visits (`TRV`) added up by year, 2016 to 2025 | 3,795 park-years |
+| `monthly_visits.csv` | NPS Visitor Use Statistics, recreation visits (`TRV`) for each month, averaged over 2022 to 2025 | 4,716 park-months (393 parks) |
 
 The visitor statistics come from the "NPS Visitor Use Statistics Data Package, 2025"
 (NPS DataStore, doi:10.57830/2317666). Nine of its park codes are different from the API codes

@@ -3,7 +3,10 @@
 ParkMatch helps people pick which U.S. National Park System sites to visit. You choose what
 matters to you (states, activities, facilities, a highest entrance fee, whether you need a
 campground) and it lists the parks that fit, with a short reason for each one. You can also
-look up one park and compare a few side by side.
+look up one park, compare a few side by side, and see when each park is busy or quiet: the
+average visits for every month, the busiest and quietest months, and a "sweet spot" month that
+is still in season but has fewer people. A three-question finder matches parks to the scenery
+you want, what you'd like to do, a season, and needs such as fewer crowds or free entry.
 
 This is our group project for CSE 583, Software Development for Data Scientists (University of
 Washington, Autumn 2026).
@@ -59,6 +62,27 @@ print(hits[["full_name", "match_score", "match_reasons"]].head(3).to_string(inde
 North Cascades National Park          1.0    Has Hiking and Camping; free entrance.
 ```
 
+Plan a trip by scenery, activities and season, and find the best time to go:
+
+```python
+monthly = parkmatch.load_monthly_visits()
+trip = parkmatch.plan_trip(table, monthly, scenery="desert", activities=["hiking", "stars"],
+                           season="spring", limit=3)
+print(trip[["full_name", "match_score"]].to_string(index=False))
+print(parkmatch.sweet_spot(parkmatch.crowd_calendar(monthly, "mora")))
+```
+
+```
+                           full_name  match_score
+                  Zion National Park          1.0
+          Grand Canyon National Park          1.0
+Glen Canyon National Recreation Area          1.0
+{'month': 6, 'peak': 7, 'fewer_percent': 46}
+```
+
+Mount Rainier is busiest in July (month 7); in June it still is in season, with about 46% fewer
+visits.
+
 There's a longer example in [examples/find_parks_example.py](examples/find_parks_example.py).
 
 ## Web page
@@ -82,7 +106,8 @@ It needs Streamlit and streamlit-folium. Both come with `pip install -e ".[dev]"
 design/              user stories, use cases and our technology review slides
 docs/                functional and component specifications, and our final presentation
 src/parkmatch/       the package: data.py loads and joins the data, matcher.py searches and compares,
-                     park_map.py draws the map
+                     park_map.py draws the map, seasons.py works out when to go, planner.py runs
+                     the three-question finder
 test/                tests, run with pytest
 examples/            an example script
 scripts/             build_data.py, only used to refresh the data

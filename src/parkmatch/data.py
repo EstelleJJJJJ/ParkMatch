@@ -2,8 +2,10 @@
 
 parks.csv comes from the NPS API (one row per park) and visits.csv comes from
 the NPS Visitor Use Statistics (one row per park and year). build_park_table()
-joins them on park_code. Lists such as activities are saved as text joined
-with "|", and split_list() turns them back into Python lists.
+joins them on park_code. monthly_visits.csv, from the same statistics, holds the
+average visits for each park and month, for "when to go". Lists such as
+activities are saved as text joined with "|", and split_list() turns them back
+into Python lists.
 """
 
 from importlib.resources import files
@@ -38,6 +40,17 @@ def load_visits() -> pd.DataFrame:
         DataFrame with park_code, year (2016 to 2025) and visits.
     """
     return _read_csv("visits.csv")
+
+
+def load_monthly_visits() -> pd.DataFrame:
+    """Load average recreation visits for each park and month.
+
+    Returns:
+        DataFrame with park_code, month (1 for January to 12 for December) and
+        visits, the average for that month over 2022 to 2025. Parks the NPS
+        doesn't count are not in the table.
+    """
+    return _read_csv("monthly_visits.csv")
 
 
 def build_park_table(year: int = 2025) -> pd.DataFrame:
