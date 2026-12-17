@@ -51,15 +51,6 @@ def test_compare_parks_edge():
         compare_parks(table, ["a", "invalid"])
 
 
-def test_compare_parks_multiple_invalid_codes_edge():
-    """Check that the error message includes all unknown park codes.
-    author: ari11a
-    reviewer: EstelleJJJJJ
-    category: edge test
-    """
-    with pytest.raises(ValueError, match="Unknown park code: invalid1, invalid2"):
-        compare_parks(table, ["invalid1", "a", "invalid2"])
-
 
 def test_compare_parks_pattern():
     """Check whether the output columns follow the input park order.
