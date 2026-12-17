@@ -127,7 +127,7 @@ Here is a short version of each.
 (b) Interactions:
 1. User: opens a park.
 2. System: shows the average visits for each month, marks the busiest and quietest months,
-   and names a sweet spot: the least busy month that still has at least 40% of the peak's
+   and names a sweet spot: the least busy month that still has at least half of the peak's
    visits, leaving out the two busiest months.
 3. User: picks a month, or picks a season in the finder (UC6).
 

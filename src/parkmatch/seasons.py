@@ -86,7 +86,7 @@ def quietest_months(months: list[int], n: int = 3) -> list[int]:
 def sweet_spot(months: list[int]) -> dict:
     """Find the month with the fewest people that is still in the busy season.
 
-    "In the busy season" means at least 40% of the busiest month's visits. The
+    "In the busy season" means at least half of the busiest month's visits. The
     two busiest months are left out, since the point is to avoid the peak. If no
     other month is that busy, the third busiest month is the answer.
 
@@ -105,7 +105,7 @@ def sweet_spot(months: list[int]) -> dict:
     peak_visits = months[peak - 1]
     candidates = []
     for month in order[2:]:
-        if months[month - 1] >= 0.4 * peak_visits:
+        if months[month - 1] >= 0.5 * peak_visits:
             candidates.append(month)
     month = candidates[-1] if candidates else order[2]  # the least busy candidate
     fewer = round((1 - months[month - 1] / peak_visits) * 100)

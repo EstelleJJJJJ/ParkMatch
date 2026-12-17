@@ -30,15 +30,16 @@ def test_busiest_and_quietest_months_one_shot():
 
 
 def test_sweet_spot_one_shot(monthly):
-    # Made-up park: May still has 40% of July's visits, so it's the quietest month in season.
-    assert parkmatch.sweet_spot(SUMMER_PARK) == {"month": 5, "peak": 7, "fewer_percent": 60}
+    # Made-up park: September still has half of July's visits, so it's the quietest month
+    # in season. May has only 40%, so it's too early.
+    assert parkmatch.sweet_spot(SUMMER_PARK) == {"month": 9, "peak": 7, "fewer_percent": 50}
     # Mount Rainier: June has about 46% fewer visits than July.
     mora = parkmatch.crowd_calendar(monthly, "mora")
     assert parkmatch.sweet_spot(mora) == {"month": 6, "peak": 7, "fewer_percent": 46}
 
 
 def test_sweet_spot_falls_back_to_the_third_busiest_month():
-    # Only the two busiest months reach 40% of the peak, so the third busiest is used.
+    # Only the two busiest months reach half of the peak, so the third busiest is used.
     short_season = [0, 0, 0, 0, 0, 10, 100, 90, 0, 0, 0, 0]
     assert parkmatch.sweet_spot(short_season) == {"month": 6, "peak": 7, "fewer_percent": 90}
 
