@@ -109,6 +109,12 @@ Each of us looks after one use case. We made the final presentation slides toget
 
 ## How generative AI was used in developing the project
 
+We used AI assistants, Claude and ChatGPT, throughout the project. They helped us draft and revise
+the code, the tests, the two specifications, this README and the presentation slides, and they
+explained error messages and suggested fixes. We checked their work by reading the code and running
+it, GitHub Actions runs ruff and pytest on every change, and we're responsible for everything in this
+repository.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
