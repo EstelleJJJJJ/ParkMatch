@@ -67,7 +67,14 @@ The web page puts our use cases together: pick filters in the sidebar, see the p
 in a list and on a map, look up one park, and compare a few side by side.
 
 It's online at https://parkmatch.streamlit.app, so you can open it without installing anything. If
-nobody has opened it for a while, it takes about a minute to wake up. To run it on your own computer:
+nobody has opened it for a while, it takes about a minute to wake up.
+
+A redesigned version of the page, built from this package's data, is online at
+https://zl1212-ship-it.github.io/parkmatch-app/ (source: https://github.com/zl1212-ship-it/parkmatch-app).
+It adds a three-question finder, crowd calendars from NPS monthly visit counts and a page for
+comparing parks side by side.
+
+To run the Streamlit page on your own computer:
 
 ```
 streamlit run app.py
