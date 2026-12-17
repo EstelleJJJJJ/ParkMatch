@@ -53,13 +53,16 @@ page, the seasons component and the trip planner) and one helper script for refr
 
 ### 4. Web page (`app.py`)
 
-- **What it does:** A Streamlit page where people pick filters from lists in the sidebar and
-  see the parks that fit with a reason for each, the same parks on the map and in a table, a
-  summary of one park, and a comparison of two or three parks. Clicking a dot on the map
-  picks that park for the summary.
+- **What it does:** A Streamlit page with three tabs. "Plan a trip" asks three questions and
+  shows the matches as photo cards with their checks and a small chart of crowds by month;
+  Details opens a park up close with its sweet spot. "Search all parks" has the filters, the
+  parks that fit with a reason for each, the same parks on the map and in a table, and one
+  park up close; clicking a row or a dot on the map picks that park. "Compare" lines up two or
+  three parks and marks the best value in a row green.
 - **Inputs:** the user's choices from the page.
-- **Outputs:** tables, a map and park summaries on the page.
-- **Uses:** the data manager once when it starts, and the matcher and map for every search.
+- **Outputs:** photo cards, tables, charts, a map and park summaries on the page.
+- **Uses:** the data manager once when it starts, the trip planner and seasons component for
+  the first tab, and the matcher and map for every search.
 - **Side effects:** none. Nothing is saved.
 
 ### 5. Seasons (`src/parkmatch/seasons.py`)
@@ -139,3 +142,4 @@ UC6, finding parks in three questions:
 | 9 | Final presentation | done (December 16) |
 | 10 | When to go: monthly visits, crowd calendar and sweet spot, with tests | done |
 | 11 | Three-question finder (scenery, season, needs), with tests | done |
+| 12 | Web page in three tabs: trip finder, search and map, compare | done (December 17) |

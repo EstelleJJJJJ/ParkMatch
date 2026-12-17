@@ -1,0 +1,15 @@
+# The look of the web page: forest greens on warm paper, Fraunces for headings and Inter for text.
+[theme]
+base = "light"
+primaryColor = "#2c6a4a"
+backgroundColor = "#fffdf8"
+secondaryBackgroundColor = "#f6f0e4"
+textColor = "#10201a"
+borderColor = "#e8e1d3"
+linkColor = "#2c6a4a"
+greenColor = "#2f8f4e"
+orangeColor = "#e8742c"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Fraunces:https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+baseRadius = "0.75rem"
+buttonRadius = "full"
