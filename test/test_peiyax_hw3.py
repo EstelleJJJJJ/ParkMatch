@@ -1,6 +1,7 @@
 """HW3 tests for UC2: search for and look up one park."""
 
 import pandas as pd
+import pytest
 
 import parkmatch
 
