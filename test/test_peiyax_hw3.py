@@ -1,6 +1,7 @@
 """HW3 tests for UC2: search for and look up one park."""
 
 import pandas as pd
+import pytest
 
 import parkmatch
 
@@ -41,14 +42,17 @@ def test_uc2_one_shot():
     assert list(result["full_name"]) == ["Bravo Lake"]
 
 
-def test_uc2_edge_no_match():
+def test_uc2_edge_unknown_park_code():
     """
     author: peiyax
     reviewer: zl1212-ship-it
     category: edge test
     """
-    result = parkmatch.search_parks(small_table(), "Nonexistent")
-    assert result.empty
+    table = small_table()
+    with pytest.raises(ValueError) as exc_info:
+        parkmatch.park_summary(table, "zzzz")
+
+    assert str(exc_info.value) == "Unknown park code: zzzz. Try search_parks() to find it."
 
 
 def test_uc2_pattern_case():
