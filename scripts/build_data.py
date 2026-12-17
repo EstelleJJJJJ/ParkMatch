@@ -1,12 +1,14 @@
-"""Build the two data files that ship with the parkmatch package.
+"""Build the three data files that ship with the parkmatch package.
 
 This script is only for refreshing the data. It reads files downloaded by hand
 into data/raw/ (see src/parkmatch/data/README.md for the download commands) and
-writes two CSV files into src/parkmatch/data/:
+writes three CSV files into src/parkmatch/data/:
 
 - parks.csv: one row per park, from the NPS API.
 - visits.csv: recreation visits per park and year, from the NPS Visitor Use
   Statistics.
+- monthly_visits.csv: average recreation visits per park and month over
+  MONTHLY_YEARS, from the same statistics. It drives "when to go".
 
 Run it from the repository root::
 
@@ -21,6 +23,7 @@ import pandas as pd
 RAW = Path("data/raw")
 OUT = Path("src/parkmatch/data")
 FIRST_YEAR = 2016
+MONTHLY_YEARS = [2022, 2023, 2024, 2025]  # recent, normal years (after the 2020-2021 closures)
 
 # Visitor statistics codes that are different from the API park codes.
 # Units that point to the same park are added together.
@@ -104,15 +107,37 @@ def build_visits() -> pd.DataFrame:
     return yearly.rename(columns={"Year": "year", "Value": "visits"})
 
 
+def build_monthly() -> pd.DataFrame:
+    """Average the recreation visits for each park and month over MONTHLY_YEARS.
+
+    Parks with no visits at all in those years are left out, so a missing park
+    means "not counted", never "nobody came".
+    """
+    stats = pd.read_csv(RAW / "Main_Data.csv")
+    visits = stats[(stats["Statistic"] == "TRV") & (stats["Year"].isin(MONTHLY_YEARS))].copy()
+    visits["park_code"] = visits["UnitCode"].map(lambda code: ALIASES.get(code, code.lower()))
+    # add up units that share a park code first, then average over the years
+    per_year = visits.groupby(["park_code", "Year", "Month"], as_index=False)["Value"].sum()
+    monthly = per_year.groupby(["park_code", "Month"], as_index=False)["Value"].mean()
+    monthly["Value"] = monthly["Value"].round().astype(int)
+    totals = monthly.groupby("park_code")["Value"].transform("sum")
+    monthly = monthly[totals > 0]
+    return monthly.rename(columns={"Month": "month", "Value": "visits"})
+
+
 def main() -> None:
-    """Build both files and print how many rows each one has."""
+    """Build the three files and print how many rows each one has."""
     parks = build_parks()
     visits = build_visits()
     visits = visits[visits["park_code"].isin(parks["park_code"])]
+    monthly = build_monthly()
+    monthly = monthly[monthly["park_code"].isin(parks["park_code"])]
     OUT.mkdir(parents=True, exist_ok=True)
     parks.to_csv(OUT / "parks.csv", index=False)
     visits.to_csv(OUT / "visits.csv", index=False)
-    print(f"parks.csv: {len(parks)} rows, visits.csv: {len(visits)} rows")
+    monthly.to_csv(OUT / "monthly_visits.csv", index=False)
+    print(f"parks.csv: {len(parks)} rows, visits.csv: {len(visits)} rows, "
+          f"monthly_visits.csv: {len(monthly)} rows")
 
 
 if __name__ == "__main__":

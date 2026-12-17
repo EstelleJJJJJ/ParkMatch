@@ -48,3 +48,12 @@ def test_all_values():
     )
     assert parkmatch.all_values(table, "states", sep=",") == ["CA", "OR", "WA"]
     assert parkmatch.all_values(table, "activities") == ["Boating", "Hiking"]
+
+
+def test_load_monthly_visits():
+    monthly = parkmatch.load_monthly_visits()
+    assert set(monthly.columns) == {"park_code", "month", "visits"}
+    # every counted park has all twelve months, and no visit count is negative
+    assert (monthly.groupby("park_code")["month"].nunique() == 12).all()
+    assert monthly["month"].between(1, 12).all() and (monthly["visits"] >= 0).all()
+    assert monthly["park_code"].nunique() == 393

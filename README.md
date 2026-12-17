@@ -3,7 +3,10 @@
 ParkMatch helps people pick which U.S. National Park System sites to visit. You choose what
 matters to you (states, activities, facilities, a highest entrance fee, whether you need a
 campground) and it lists the parks that fit, with a short reason for each one. You can also
-look up one park and compare a few side by side.
+look up one park, compare a few side by side, and see when each park is busy or quiet: the
+average visits for every month, the busiest and quietest months, and a "sweet spot" month that
+is still in season but has fewer people. A three-question finder matches parks to the scenery
+you want, what you'd like to do, a season, and needs such as fewer crowds or free entry.
 
 This is our group project for CSE 583, Software Development for Data Scientists (University of
 Washington, Autumn 2026).
@@ -59,12 +62,40 @@ print(hits[["full_name", "match_score", "match_reasons"]].head(3).to_string(inde
 North Cascades National Park          1.0    Has Hiking and Camping; free entrance.
 ```
 
+Plan a trip by scenery, activities and season, and find the best time to go:
+
+```python
+monthly = parkmatch.load_monthly_visits()
+trip = parkmatch.plan_trip(table, monthly, scenery="desert", activities=["hiking", "stars"],
+                           season="spring", limit=3)
+print(trip[["full_name", "match_score"]].to_string(index=False))
+print(parkmatch.sweet_spot(parkmatch.crowd_calendar(monthly, "mora")))
+```
+
+```
+                           full_name  match_score
+                  Zion National Park          1.0
+          Grand Canyon National Park          1.0
+Glen Canyon National Recreation Area          1.0
+{'month': 6, 'peak': 7, 'fewer_percent': 46}
+```
+
+Mount Rainier is busiest in July (month 7); in June it still is in season, with about 46% fewer
+visits.
+
 There's a longer example in [examples/find_parks_example.py](examples/find_parks_example.py).
 
 ## Web page
 
-The web page puts our use cases together: pick filters in the sidebar, see the parks that fit
-in a list and on a map, look up one park, and compare a few side by side.
+The web page puts our use cases together in three tabs:
+
+- **Plan a trip:** answer three questions (scenery, what to do, when to go) and see the parks
+  that fit as photo cards, with the checks each one passes and its crowds by month. Press
+  Details on a card for the sweet spot, the busiest and quietest months, and more about the park.
+- **Search all parks:** pick states, activities, facilities, a highest fee or a campground, then
+  see the parks that fit in a list and on a map, and look at one park up close.
+- **Compare:** line up two or three parks. Green marks the lowest fee, the most campgrounds and
+  the fewest visits.
 
 It's online at https://parkmatch.streamlit.app, so you can open it without installing anything. If
 nobody has opened it for a while, it takes about a minute to wake up.
@@ -80,20 +111,23 @@ To run the Streamlit page on your own computer:
 streamlit run app.py
 ```
 
-It needs Streamlit and streamlit-folium. Both come with `pip install -e ".[dev]"`, or use
-`pip install -e ".[app]"` if you only want the page.
+It needs Streamlit (1.68 or newer), streamlit-folium and Altair. They come with
+`pip install -e ".[dev]"`, or use `pip install -e ".[app]"` if you only want the page. The colors
+and fonts are in `.streamlit/config.toml`.
 
 ## What's in the repository
 
 ```
-design/              user stories, use cases and our technology review slides
-docs/                functional and component specifications, and our final presentation
+design/              user stories, use cases, the functional and component specifications, and
+                     the slides from our technology review and final presentation
 src/parkmatch/       the package: data.py loads and joins the data, matcher.py searches and compares,
-                     park_map.py draws the map
+                     park_map.py draws the map, seasons.py works out when to go, planner.py runs
+                     the three-question finder
 test/                tests, run with pytest
 examples/            an example script
 scripts/             build_data.py, only used to refresh the data
 app.py               the web page, run with streamlit run app.py
+.streamlit/          config.toml, the web page's colors and fonts
 conda.yaml           the conda environment
 requirements.txt     what Streamlit Community Cloud installs to put the web page online
 ```
@@ -110,9 +144,9 @@ and design together in our team discussions.
 | Yucheng Jiang | @EstelleJJJJJ | repository setup and renaming, user story template, two more user stories, removed duplicate user stories, UC4 use case and map component issues, part of the technology review talk, homework 3 tests for the map | [UC4](https://github.com/EstelleJJJJJ/ParkMatch/issues/11): see parks on a map |
 | Peiyan Xie | @peiyax | project idea (with Zitong), the first 30 user stories, removed the extra user_cases.md, UC2 use case issue, README update for the new name, technology review slides in `design/`, part of the technology review talk, homework 3 tests for looking up a park | [UC2](https://github.com/EstelleJJJJJ/ParkMatch/issues/15): look up one park |
 | Zitong Ren | @ari11a | project idea (with Peiyan), src folder in the class git exercise, removed duplicate user stories, UC3 use case issue, UC3 parts of the component issues and the component spec, authors and dependencies in pyproject.toml, conda.yaml, part of the technology review talk, homework 3 tests for comparing parks, the check that a comparison needs at least two parks | [UC3](https://github.com/EstelleJJJJJ/ParkMatch/issues/12): compare parks side by side |
-| Esa Liang | @zl1212-ship-it | use cases, specs and package (with tests and CI) written up from our team discussions, UC1 use case and first component issues, the map and the web page, part of the technology review talk, homework 3 tests for finding parks | [UC1](https://github.com/EstelleJJJJJ/ParkMatch/issues/14): find parks that match what I like |
+| Esa Liang | @zl1212-ship-it | use cases, specs and package (with tests and CI) written up from our team discussions, UC1 use case and first component issues, the map and the web page, when to go and the three-question finder (UC5, UC6) and the three-tab web page, part of the technology review talk, homework 3 tests for finding parks | [UC1](https://github.com/EstelleJJJJJ/ParkMatch/issues/14): find parks that match what I like; also UC5 and UC6 |
 
-Each of us looks after one use case. We made the final presentation slides together, and each of us presents part of the talk.
+Each of us looks after at least one use case. We made the final presentation slides together, and each of us presents part of the talk.
 
 ## How generative AI was used in developing the project
 
