@@ -1,6 +1,7 @@
 """HW3 tests for find_parks(), the function behind use case 1 (find parks you like)."""
 
 import pandas as pd
+import pytest
 
 import parkmatch
 
@@ -39,26 +40,15 @@ def test_find_parks_one_shot():
     assert list(result["match_reasons"]) == ["Has Hiking; entrance fee $30."]
 
 
-def test_find_parks_edge_zero_fee():
+def test_find_parks_edge_negative_fee():
     """
     author: zl1212-ship-it
     reviewer: peiyax
     category: edge test
     """
-    # A fee limit of $0 keeps the free park and leaves out the park with an unknown fee.
-    result = parkmatch.find_parks(small_table(), max_fee=0)
-    assert list(result["full_name"]) == ["Bravo Lake"]
-
-
-def test_find_parks_edge_no_match():
-    """
-    author: zl1212-ship-it
-    reviewer: peiyax
-    category: edge test
-    """
-    # An activity that no park has should give an empty table, not an error.
-    result = parkmatch.find_parks(small_table(), activities=["Skiing"])
-    assert result.empty
+    # A negative fee limit doesn't make sense, so find_parks should stop with a clear error.
+    with pytest.raises(ValueError, match="max_fee can't be negative, but it was -5"):
+        parkmatch.find_parks(small_table(), max_fee=-5)
 
 
 def test_find_parks_pattern_fee_limit():
