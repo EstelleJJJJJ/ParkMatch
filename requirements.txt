@@ -1,2 +1,4 @@
 # What Streamlit Community Cloud installs for the web page: the ParkMatch package and its web page extras.
-.[app]
+# -e installs the package from this folder in editable mode, so the page always runs the package code
+# next to it. Without it, Cloud keeps the copy it installed first and misses later package changes.
+-e .[app]
