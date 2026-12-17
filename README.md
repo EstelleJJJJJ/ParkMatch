@@ -111,8 +111,8 @@ and fonts are in `.streamlit/config.toml`.
 ## What's in the repository
 
 ```
-design/              user stories, use cases and our technology review slides
-docs/                functional and component specifications, and our final presentation
+design/              user stories, use cases, the functional and component specifications, and
+                     the slides from our technology review and final presentation
 src/parkmatch/       the package: data.py loads and joins the data, matcher.py searches and compares,
                      park_map.py draws the map, seasons.py works out when to go, planner.py runs
                      the three-question finder
@@ -137,9 +137,9 @@ and design together in our team discussions.
 | Yucheng Jiang | @EstelleJJJJJ | repository setup and renaming, user story template, two more user stories, removed duplicate user stories, UC4 use case and map component issues, part of the technology review talk, homework 3 tests for the map | [UC4](https://github.com/EstelleJJJJJ/ParkMatch/issues/11): see parks on a map |
 | Peiyan Xie | @peiyax | project idea (with Zitong), the first 30 user stories, removed the extra user_cases.md, UC2 use case issue, README update for the new name, technology review slides in `design/`, part of the technology review talk, homework 3 tests for looking up a park | [UC2](https://github.com/EstelleJJJJJ/ParkMatch/issues/15): look up one park |
 | Zitong Ren | @ari11a | project idea (with Peiyan), src folder in the class git exercise, removed duplicate user stories, UC3 use case issue, UC3 parts of the component issues and the component spec, authors and dependencies in pyproject.toml, conda.yaml, part of the technology review talk, homework 3 tests for comparing parks, the check that a comparison needs at least two parks | [UC3](https://github.com/EstelleJJJJJ/ParkMatch/issues/12): compare parks side by side |
-| Esa Liang | @zl1212-ship-it | use cases, specs and package (with tests and CI) written up from our team discussions, UC1 use case and first component issues, the map and the web page, part of the technology review talk, homework 3 tests for finding parks | [UC1](https://github.com/EstelleJJJJJ/ParkMatch/issues/14): find parks that match what I like |
+| Esa Liang | @zl1212-ship-it | use cases, specs and package (with tests and CI) written up from our team discussions, UC1 use case and first component issues, the map and the web page, when to go and the three-question finder (UC5, UC6) and the three-tab web page, part of the technology review talk, homework 3 tests for finding parks | [UC1](https://github.com/EstelleJJJJJ/ParkMatch/issues/14): find parks that match what I like; also UC5 and UC6 |
 
-Each of us looks after one use case. We made the final presentation slides together, and each of us presents part of the talk.
+Each of us looks after at least one use case. We made the final presentation slides together, and each of us presents part of the talk.
 
 ## How generative AI was used in developing the project
 
