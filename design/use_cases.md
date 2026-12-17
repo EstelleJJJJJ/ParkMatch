@@ -3,7 +3,8 @@
 This is our homework from the November 3 lecture, updated after the November 12 class. We read
 the user stories in `user_stories.md` (32 different people), grouped what people ask for into
 themes, and wrote four use cases in the template from the slides. Two of the people are named
-Daniel, so the table says which one.
+Daniel, so the table says which one. In December we added monthly visit counts to the data,
+which let us add UC5 (when to go) and UC6 (a three-question finder).
 
 ## Themes in the user stories
 
@@ -12,10 +13,10 @@ count under several themes.
 
 | Theme | Stories | Who | Use case |
 |---|---|---|---|
-| Filter by activity or interest | 21 | Alex, Sarah, Michael, David, Linda, Olivia, Ryan, Sophie, Noah, Chloe, Daniel (stargazing), Daniel (ranger programs), Ava, Zoe, Lily, Owen, Amelia, Ella, William, Isabella, Natalie | UC1 |
+| Filter by activity or interest | 21 | Alex, Sarah, Michael, David, Linda, Olivia, Ryan, Sophie, Noah, Chloe, Daniel (stargazing), Daniel (ranger programs), Ava, Zoe, Lily, Owen, Amelia, Ella, William, Isabella, Natalie | UC1, UC6 |
 | Trail details (length, elevation, difficulty, surface) | 19 | Alex, Sarah, Michael, Emily, Linda, James, Olivia, Ryan, Sophie, Lucas, Ava, Benjamin, Zoe, Lily, Owen, Jack, Ella, Isabella, Natalie | not this quarter |
 | Facilities (restrooms, water, parking, visitor centers) | 18 | Alex, Sarah, David, Linda, James, Ryan, Ethan, Mia, Ava, Benjamin, Zoe, Henry, Lily, Amelia, Jack, William, Isabella, Leo | UC1 |
-| Season, weather and crowds | 15 | Sarah, Michael, David, Olivia, Ryan, Noah, Chloe, Daniel (stargazing), Mia, Ava, Benjamin, Zoe, Jack, William, Priya | partly: yearly visits in UC2 and UC3 |
+| Season, weather and crowds | 15 | Sarah, Michael, David, Olivia, Ryan, Noah, Chloe, Daniel (stargazing), Mia, Ava, Benjamin, Zoe, Jack, William, Priya | partly: crowds by month in UC5 and seasons in UC6, but not the weather |
 | Comparing parks | 7 | Alex, Emily, Ethan, Mia, Benjamin, Leo, Natalie | UC3 |
 | Short introduction, photo and link | 7 | Alex, Sophie, Olivia, Zoe, Owen, Amelia, Natalie | UC2 |
 | Campgrounds | 5 | Ryan, Ethan, Daniel (stargazing), Henry, Isabella | UC1 |
@@ -101,11 +102,11 @@ list at the end.
 *   **Technical Proficiency:** Low to medium.
 *   **Domain Knowledge:** Low.
 
-# Use Case: UC4 See parks on a map (planned)
+# Use Case: UC4 See parks on a map
 
 ### Who is the User?
 *   **Persona/Role:** A traveler who thinks about places first, for example David (road trip) or Sophie (new to U.S. geography), plus Leo, who has low vision.
-*   **Context:** We will build this after our technology review, where we compare map libraries.
+*   **Context:** We built this after our technology review, where we compared map libraries and picked folium.
 
 ###  What Do They Want to Do with the Tool?
 *   **Primary Tasks:**
@@ -123,9 +124,53 @@ list at the end.
 *   **Technical Proficiency:** Low to medium. David uses navigation apps every day; Linda and Alex don't use interactive maps much.
 *   **Domain Knowledge:** Low.
 
+# Use Case: UC5 Know when to go
+
+### Who is the User?
+*   **Persona/Role:** A traveler who can choose when to go, for example Mia (wants a quiet break and asks about peak seasons) or Ava (wants a winter trip).
+*   **Context:** We added this in December, together with the monthly visit counts from NPS Visitor Use Statistics.
+
+###  What Do They Want to Do with the Tool?
+*   **Primary Tasks:**
+    *   See how busy a park is in each month.
+    *   Find a month that is still a good time to visit, but with fewer people than the busiest month.
+*   **Operational Workflows:**
+    *   *Standard Operations:* Mia opens Mount Rainier and sees that July and August are the busiest months. June is the sweet spot: still in season, with about 46% fewer visits than July.
+    *   *Edge/Exception Operations:* The NPS doesn't count visits at every site (82 sites have no counts), so for those the page says there is no crowd calendar instead of guessing.
+
+### What Needs and Desires Do They Have for the Tool?
+*   **Functional Needs:** Average visits for each month, the busiest and quietest months, and one suggested month.
+*   **Desires / Experience Preferences:** A simple chart and one clear answer, since Mia prefers simple comparisons.
+
+### What is Their Skill Level?
+*   **Technical Proficiency:** Low to medium. Mia is comfortable browsing travel websites.
+*   **Domain Knowledge:** Low. She doesn't know when each park gets busy.
+
+# Use Case: UC6 Find parks in three questions
+
+### Who is the User?
+*   **Persona/Role:** A visitor who doesn't know park names or NPS terms yet, for example Olivia (a photographer looking for mountains, lakes, forests and deserts) or Zoe (desert scenery).
+*   **Context:** We added this in December with UC5. It is the first tab of the web page.
+
+###  What Do They Want to Do with the Tool?
+*   **Primary Tasks:**
+    *   Answer three questions (scenery, what to do, when to go), plus a few extras (fewer crowds, free entry, accessible facilities, a program for kids).
+    *   See the parks that fit best, with photos and the reasons each one matches.
+*   **Operational Workflows:**
+    *   *Standard Operations:* Zoe picks deserts and canyons, hiking and spring. The page shows parks such as Zion, Grand Canyon and Joshua Tree as photo cards, each with the checks it passes and its crowds by month.
+    *   *Edge/Exception Operations:* When no park passes every check, the page shows the closest matches and marks the checks each one misses. Some parks have few or no NPS topics, so the scenery check also reads the park's name and description.
+
+### What Needs and Desires Do They Have for the Tool?
+*   **Functional Needs:** A few plain choices, a score for each park, and the reasons behind it.
+*   **Desires / Experience Preferences:** Photos first, since Olivia and Zoe both prefer browsing by pictures.
+
+### What is Their Skill Level?
+*   **Technical Proficiency:** Medium. Both are comfortable with visual websites.
+*   **Domain Knowledge:** Low. They don't know which parks have which landscapes.
+
 ## What we can't do this quarter
 
 - **Trail details.** The NPS API has no trail table. This would need another source, such as OpenStreetMap.
-- **Weather and season.** Several stories ask about temperatures by month. We might add a weather source later if we have time.
-- **Real-time conditions.** Priya wants current alerts, road closures and opening hours. The NPS API has an alerts endpoint, but our package works from a saved copy of the data, so this would mean calling the API with a key every time someone searches. How crowded a park is today isn't in our data either, since our visits are yearly totals.
+- **Weather.** Several stories ask about temperatures by month (Benjamin, Olivia, Zoe). We show crowds by month (UC5), but temperatures would need a weather source.
+- **Real-time conditions.** Priya wants current alerts, road closures and opening hours. The NPS API has an alerts endpoint, but our package works from a saved copy of the data, so this would mean calling the API with a key every time someone searches. How crowded a park is today isn't in our data either: our monthly visits are averages over 2022 to 2025, not live counts.
 - **Pet rules for each trail.** We only know whether a park lists "Pets Allowed" as a facility.
