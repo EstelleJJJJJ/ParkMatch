@@ -80,7 +80,10 @@ page, the seasons component and the trip planner) and one helper script for refr
 ### 6. Trip planner (`src/parkmatch/planner.py`)
 
 - **What it does:** `plan_trip` matches parks to scenery, activities, a season and needs. Each
-  choice is a check a park passes or fails; the score is the share passed.
+  choice is a check a park passes or fails; the score is the share passed. `has_scenery` does
+  the scenery check from the NPS topics, and also from whole words in the park's name and
+  description, because some parks have few or no topics (Great Smoky Mountains has none).
+  Dunes and desert words only count in the dry Southwest, so coastal dunes are not deserts.
 - **Inputs:** the park table, the monthly table, `scenery` (str), `activities`, `needs` and
   `states` (lists of str), `season` (str) and `limit` (int).
 - **Outputs:** a DataFrame of parks with `match_score`, `checks` (a list of (label, passed)

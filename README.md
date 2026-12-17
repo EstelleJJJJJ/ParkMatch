@@ -73,10 +73,10 @@ print(parkmatch.sweet_spot(parkmatch.crowd_calendar(monthly, "mora")))
 ```
 
 ```
-                 full_name  match_score
-        Zion National Park          1.0
-Bryce Canyon National Park          1.0
-      Arches National Park          1.0
+                           full_name  match_score
+                  Zion National Park          1.0
+          Grand Canyon National Park          1.0
+Glen Canyon National Recreation Area          1.0
 {'month': 6, 'peak': 7, 'fewer_percent': 46}
 ```
 

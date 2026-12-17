@@ -3,10 +3,12 @@
 This is what the web page's three-question finder uses. Every choice becomes a
 check that a park passes or fails, such as "Mountains" or "Fewer crowds", and
 the match score is the share of checks it passes. Scenery uses the NPS topics
-for each park, activities use groups of NPS activity names, and the season
-checks use the monthly visits from load_monthly_visits().
+for each park, plus words in its name and description for parks whose topics
+miss it. Activities use groups of NPS activity names, and the season checks use
+the monthly visits from load_monthly_visits().
 """
 
+import re
 from statistics import median
 
 import pandas as pd
@@ -23,8 +25,25 @@ SCENERY = {
                                      "Deciduous Forests", "Lakes", "Waterfalls",
                                      "River and Riparian"]),
 }
-# Dunes count as desert only in the dry Southwest (Indiana Dunes is not a desert).
-DESERT_DUNE_STATES = {"AZ", "NM", "UT", "NV", "CA", "CO", "TX"}
+# Some parks have few or no NPS topics (Great Smoky Mountains has none), so whole words
+# in the name count too, such as "Mountains" or "Canyon".
+NAME_WORDS = {
+    "mountains": ["Mountain", "Volcano", "Glacier"],
+    "coast": ["Seashore", "Island", "Isle", "Coast", "Beach"],
+    "desert": ["Canyon", "Desert", "Cactus"],
+    "forest": ["Forest", "Woods", "Lake"],
+}
+# Words in the description that count too.
+DESCRIPTION_WORDS = {
+    "mountains": ["volcano", "volcanic"],
+    "coast": [],
+    "desert": ["desert", "canyon", "cactus", "cacti"],
+    "forest": ["forest"],
+}
+# The dry Southwest, from the Sierra Nevada east to the 100th meridian. Dunes and desert
+# words count as desert only here: Indiana Dunes and the dunes on the Pacific coast are
+# not deserts, and neither is the Desert Storm memorial in Washington, DC.
+DRY_SOUTHWEST = {"latitude": (25, 42), "longitude": (-119, -100)}
 
 # NPS activity names behind each activity choice: (label, names)
 ACTIVITY_GROUPS = {
@@ -63,6 +82,46 @@ def is_nature_site(designation) -> bool:
     if any(word in designation for word in HISTORY_WORDS):
         return False
     return any(word in designation for word in NATURE_WORDS)
+
+
+def _in_dry_southwest(park) -> bool:
+    """Say whether a park lies in the dry Southwest, going by its latitude and longitude."""
+    south, north = DRY_SOUTHWEST["latitude"]
+    west, east = DRY_SOUTHWEST["longitude"]
+    return south <= park["latitude"] <= north and west <= park["longitude"] <= east
+
+
+def has_scenery(park, scenery: str) -> bool:
+    """Say whether a park has a kind of scenery, such as "mountains".
+
+    The NPS topics decide first. When they miss it, words in the park's name or
+    description count, as in NAME_WORDS and DESCRIPTION_WORDS. For deserts, those
+    words and dunes only count in the dry Southwest.
+
+    Args:
+        park: One row of the park table.
+        scenery: "mountains", "coast", "desert" or "forest".
+
+    Returns:
+        True if the park has that scenery.
+
+    Raises:
+        ValueError: If the scenery is unknown.
+    """
+    _check_choice(scenery, SCENERY, "scenery")
+    topics = split_list(park["topics"])
+    if any(topic in topics for topic in SCENERY[scenery][1]):
+        return True
+    name = str(park["full_name"])
+    if scenery == "forest" and "Petrified" in name:
+        return False  # Petrified Forest is a desert
+    # whole words only, with or without a plural ending: "Lakes" counts, "Woodson" doesn't
+    found = any(re.search(rf"\b{word}(s|es)?\b", name) for word in NAME_WORDS[scenery])
+    description = str(park["description"]).lower()
+    found = found or any(word in description for word in DESCRIPTION_WORDS[scenery])
+    if scenery == "desert":
+        return _in_dry_southwest(park) and (found or "Dunes" in topics)
+    return found
 
 
 def _calendars(monthly: pd.DataFrame) -> dict[str, list[int]]:
@@ -119,17 +178,12 @@ def plan_trip(table, monthly, scenery=None, activities=None, season=None, needs=
         park_states = set(split_list(park["states"], ","))
         if states and not park_states & {state.upper() for state in states}:
             continue
-        topics = split_list(park["topics"])
         park_activities = split_list(park["activities"])
         calendar = calendars.get(park["park_code"])
         checks = []
 
         if scenery:
-            label, wanted_topics = SCENERY[scenery]
-            passed = any(topic in topics for topic in wanted_topics)
-            if scenery == "desert" and "Dunes" in topics and park_states & DESERT_DUNE_STATES:
-                passed = True
-            checks.append((label, passed))
+            checks.append((SCENERY[scenery][0], has_scenery(park, scenery)))
         for activity in activities:
             label, names = ACTIVITY_GROUPS[activity]
             passed = any(name in park_activities for name in names)
