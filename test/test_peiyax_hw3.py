@@ -54,6 +54,7 @@ def test_uc2_edge_unknown_park_code():
 
     assert str(exc_info.value) == "Unknown park code: zzzz. Try search_parks() to find it."
 
+
 def test_uc2_pattern_case():
     """
     author: peiyax
