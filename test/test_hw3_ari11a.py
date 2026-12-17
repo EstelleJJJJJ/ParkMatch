@@ -1,6 +1,7 @@
 """HW3 tests for compare_parks(), the function of use case 3, using the mock data"""
 
 import pandas as pd
+import pytest
 from parkmatch.matcher import compare_parks
 
 table = pd.DataFrame(
@@ -41,16 +42,23 @@ def test_compare_parks_one_shot():
 
 
 def test_compare_parks_edge():
-    """Check that an invalid code raises a ValueError.
+    """Check that an unknown park code raises the expected error.
     author: ari11a
     reviewer: EstelleJJJJJ
     category: edge test
     """
-    try:
-        compare_parks(table,["a","invalid"])
-    except ValueError:
-        return
-    assert False
+    with pytest.raises(ValueError, match="Unknown park code: invalid"):
+        compare_parks(table, ["a", "invalid"])
+
+
+def test_compare_parks_multiple_invalid_codes_edge():
+    """Check that the error message includes all unknown park codes.
+    author: ari11a
+    reviewer: EstelleJJJJJ
+    category: edge test
+    """
+    with pytest.raises(ValueError, match="Unknown park code: invalid1, invalid2"):
+        compare_parks(table, ["invalid1", "a", "invalid2"])
 
 
 def test_compare_parks_pattern():
