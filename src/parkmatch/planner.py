@@ -173,10 +173,12 @@ def plan_trip(table, monthly, scenery=None, activities=None, season=None, needs=
             season_visits[code] = sum(calendar[month - 1] for month in months) / len(months)
     crowd_line = median(season_visits.values()) if season_visits else None
 
+    # Like find_parks, state codes ignore spaces and letter case: " ut " finds "UT".
+    wanted_states = {state.strip().upper() for state in states or []}
     rows = []
     for _, park in table.iterrows():
-        park_states = set(split_list(park["states"], ","))
-        if states and not park_states & {state.upper() for state in states}:
+        park_states = {state.strip().upper() for state in split_list(park["states"], ",")}
+        if wanted_states and not park_states & wanted_states:
             continue
         park_activities = split_list(park["activities"])
         calendar = calendars.get(park["park_code"])

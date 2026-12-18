@@ -143,6 +143,12 @@ def test_kids_accessible_and_states(table, monthly):
     assert len(parkmatch.plan_trip(table, monthly, limit=1)) == 1
 
 
+def test_states_ignore_spaces_and_case(table, monthly):
+    # Same rule as find_parks: " MI " finds a park listed as "IN, mi".
+    table.loc[table["park_code"] == "lake", "states"] = "IN, mi"
+    assert codes(parkmatch.plan_trip(table, monthly, states=[" MI "])) == ["lake"]
+
+
 def test_scenery_puts_nature_sites_first(table, monthly):
     # Both match "forest", but the lakeshore is a nature site and the fort is a historic one.
     result = parkmatch.plan_trip(table, monthly, scenery="forest")
