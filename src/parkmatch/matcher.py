@@ -112,8 +112,13 @@ def find_parks(
         raise ValueError(f"max_fee can't be negative, but it was {max_fee}.")
     keep = pd.Series(True, index=table.index)
     if states:
-        wanted_states = {state.upper() for state in states}
-        keep &= table["states"].map(lambda value: bool(wanted_states & set(str(value).split(","))))
+        wanted_states = {state.strip().upper() for state in states}
+
+        def matches_state(value):
+            park_states = str(value).split(",")
+            return any(state.strip().upper() in wanted_states for state in park_states)
+
+        keep &= table["states"].map(matches_state)
     if max_fee is not None:
         keep &= table["entrance_fee"] <= max_fee  # unknown (NaN) fees fail this test
     if needs_campground:
