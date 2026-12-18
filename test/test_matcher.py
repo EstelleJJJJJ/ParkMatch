@@ -31,6 +31,7 @@ def test_states_filter_includes_multi_state_parks(table):
     assert set(matcher.find_parks(table, states=["or"])["park_code"]) == {"bbbb"}
     assert set(matcher.find_parks(table, states=["WA"])["park_code"]) == {"aaaa", "bbbb"}
 
+
 def test_states_filter_ignores_spaces_and_case(table):
     """Check that state matching ignores spaces and letter case."""
     table.loc[table["park_code"] == "bbbb", "states"] = "WA, or"
@@ -38,6 +39,7 @@ def test_states_filter_ignores_spaces_and_case(table):
     hits = matcher.find_parks(table, states=[" OR "])
 
     assert set(hits["park_code"]) == {"bbbb"}
+
 
 def test_max_fee_leaves_out_unknown_fees(table):
     """Check that parks with unknown or excessive fees are excluded."""
