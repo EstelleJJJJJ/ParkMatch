@@ -69,14 +69,34 @@ HISTORY_WORDS = ["Histor", "Memorial", "Battlefield", "Military"]
 
 
 def _check_choice(value, options: dict, what: str) -> None:
-    """Raise a clear error if value is not one of the options."""
+    """Validate a choice before evaluating any parks.
+
+    Args:
+        value (str): Key selected by the traveler.
+        options (dict): Available choices keyed by their internal names.
+        what (str): Category used in the error message, such as "activity".
+
+    Returns:
+        None: A valid choice needs no further action.
+
+    Raises:
+        ValueError: If the key is missing from the available choices.
+    """
     if value not in options:
         names = ", ".join(options)
         raise ValueError(f"Unknown {what}: {value}. Use one of: {names}.")
 
 
 def is_nature_site(designation) -> bool:
-    """Say whether a designation, such as "National Park", is a nature site, not a historic one."""
+    """Identify nature sites to break score ties when a traveler selects scenery.
+
+    Args:
+        designation (str | float | None): NPS site type, such as "National Park",
+            or a missing value such as NaN or None.
+
+    Returns:
+        bool: True if the designation contains a nature keyword and no history keyword.
+    """
     if not isinstance(designation, str):
         return False
     if any(word in designation for word in HISTORY_WORDS):
@@ -85,7 +105,14 @@ def is_nature_site(designation) -> bool:
 
 
 def _in_dry_southwest(park) -> bool:
-    """Say whether a park lies in the dry Southwest, going by its latitude and longitude."""
+    """Check the location used for desert keyword matches.
+
+    Args:
+        park (pd.Series): One park row with latitude and longitude in degrees.
+
+    Returns:
+        bool: True inside the DRY_SOUTHWEST bounds, including their edges.
+    """
     south, north = DRY_SOUTHWEST["latitude"]
     west, east = DRY_SOUTHWEST["longitude"]
     return south <= park["latitude"] <= north and west <= park["longitude"] <= east
@@ -125,7 +152,16 @@ def has_scenery(park, scenery: str) -> bool:
 
 
 def _calendars(monthly: pd.DataFrame) -> dict[str, list[int]]:
-    """Turn the monthly table into {park_code: twelve numbers, January first}."""
+    """Group monthly visit counts by park in calendar order.
+
+    Args:
+        monthly (pd.DataFrame): Rows from load_monthly_visits() with park_code,
+            month (1 to 12) and visits.
+
+    Returns:
+        dict[str, list[int]]: Average visits from January to December for each
+            park code with data.
+    """
     calendars = {}
     for code, rows in monthly.groupby("park_code"):
         calendars[code] = [int(visits) for visits in rows.sort_values("month")["visits"]]
