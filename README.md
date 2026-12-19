@@ -150,11 +150,11 @@ Each of us looks after at least one use case. We made the final presentation sli
 
 ## How generative AI was used in developing the project
 
-We used AI assistants, Claude and ChatGPT, throughout the development of ParkMatch. They helped us revise our Python code, write and improve test cases, and refine our two project specifications. We also used them to understand error messages, identify potential bugs, and explore different ways to implement certain features.For example, we used AI to explore how to build an interactive web page using Streamlit. It suggested different ways to organize the layout, display search results, and integrate the interactive map. We reviewed these suggestions and adapted them to make the web page easier to use and navigate.
+We used AI assistants, Claude and ChatGPT, throughout the development of ParkMatch. They helped us revise our Python code, write and improve test cases, and refine our two project specifications. We also used them to understand error messages, identify potential bugs, and explore different ways to implement certain features. For example, we used AI to explore how to build an interactive web page using Streamlit. It suggested different ways to organize the layout, display search results, and integrate the interactive map. We reviewed these suggestions and adapted them to make the web page easier to use and navigate.
 
-Our team reviewed the AI-generated code and decided which suggestions to keep, modify, or discard. We also worked on making the code easier to read and maintain by simplifying complex logic, using clearer variable names, and revising comments and docstrings. We checked whether the suggested solutions were consistent with our project requirements and how the different components worked together.
+When working on some of the more complex functions, we used AI to help us think through the logic and explore different approaches. Our team carefully reviewed the suggested code and decided which suggestions to keep, modify, or discard. We also worked on making the code easier to read and maintain by simplifying complex logic, using clearer variable names, and revising comments and docstrings. We checked whether the suggested solutions were consistent with our project requirements and how the different components worked together.
 
-We ran the code locally and tested the functions to verify that they behaved as expected. GitHub Actions also runs Ruff and pytest on every change to check code quality and functionality. Our team takes full responsibility for all the code, tests, and documentation in this repository.
+We ran the code locally and tested the functions to verify that they behaved as expected. GitHub Actions also runs Ruff and pytest on every push and pull request to check code quality and functionality. Our team takes full responsibility for all the code, tests, and documentation in this repository.
 
 ## License
 
