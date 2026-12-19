@@ -98,19 +98,41 @@ STYLE = """
 
 @st.cache_data
 def load_table():
-    """Load the park table once, so it isn't read again after every click."""
+    """Load and cache the park table.
+
+    Returns:
+        pd.DataFrame: One row per park. Missing visit counts for 2025 are NaN.
+    """
     return parkmatch.build_park_table()
 
 
 @st.cache_data
 def load_monthly():
-    """Load the average visits by month once, too."""
+    """Load and cache the monthly visit data.
+
+    Returns:
+        pd.DataFrame: Average visits by park and month from 2022 to 2025.
+    """
     return parkmatch.load_monthly_visits()
 
 
 @st.cache_data
 def find_matches(scenery, activities, season, needs, states):
-    """Run the three-question finder. The choices come as tuples so the result can be cached."""
+    """Find parks that match the trip choices and cache the results.
+
+    Args:
+        scenery (str | None): A scenery choice, such as "forest".
+        activities (tuple[str, ...]): Activity choices, such as ("hiking",).
+        season (str | None): The season to visit, such as "summer".
+        needs (tuple[str, ...]): Extra choices, such as ("free",).
+        states (tuple[str, ...]): State codes, or an empty tuple for all states.
+
+    Returns:
+        pd.DataFrame: Matching parks, highest score first, or an empty table.
+
+    Raises:
+        ValueError: If the scenery, activity, season or need is unknown.
+    """
     return parkmatch.plan_trip(
         load_table(), load_monthly(), scenery=scenery, activities=list(activities),
         season=season, needs=list(needs), states=list(states),
@@ -118,12 +140,30 @@ def find_matches(scenery, activities, season, needs, states):
 
 
 def code_for(parks, name):
-    """Find a park's code from its name."""
+    """Look up a park code by its full name.
+
+    Args:
+        parks (pd.DataFrame): Parks with full_name and park_code columns.
+        name (str): Exact park name.
+
+    Returns:
+        str: The first matching park code.
+
+    Raises:
+        IndexError: If no park has this name.
+    """
     return parks.loc[parks["full_name"] == name, "park_code"].iloc[0]
 
 
 def fee_words(fee):
-    """Write a fee as "$15", "free" or "unknown"."""
+    """Format an entrance fee for the page.
+
+    Args:
+        fee (int | float | None): Fee in dollars. Zero is free. NaN or None means unknown.
+
+    Returns:
+        str: A price such as "$15", "free" or "unknown".
+    """
     if pd.isna(fee):
         return "unknown"
     if fee == 0:
@@ -132,14 +172,28 @@ def fee_words(fee):
 
 
 def visits_words(visits):
-    """Write a visit count as "3,584,187" or "unknown"."""
+    """Format a visit count for the page.
+
+    Args:
+        visits (int | float | None): Visit count. NaN or None means unknown.
+
+    Returns:
+        str: A count such as "3,584,187" or "unknown".
+    """
     if pd.isna(visits):
         return "unknown"
     return f"{int(visits):,}"
 
 
 def short_number(number):
-    """Write a big number the short way, such as 4.8M or 46K."""
+    """Shorten a number to fit on a park card.
+
+    Args:
+        number (int | float): Number to display.
+
+    Returns:
+        str: A rounded number such as "850", "46K" or "4.8M".
+    """
     if number >= 1_000_000:
         return f"{number / 1_000_000:.1f}M"
     if number >= 1_000:
@@ -148,34 +202,87 @@ def short_number(number):
 
 
 def plural(count, one, many):
-    """Write "1 park found" or "11 parks found"."""
+    """Choose the singular or plural wording for a count.
+
+    Args:
+        count (int): Number to display.
+        one (str): Text for a count of one.
+        many (str): Text for all other counts.
+
+    Returns:
+        str: The count and text, such as "1 park found" or "2 parks found".
+    """
     return f"{count} {one if count == 1 else many}"
 
 
 def with_icon(key, label):
-    """Put a Material icon in front of an answer, such as a mountain before "Mountains"."""
+    """Add an icon before a choice label.
+
+    Args:
+        key (str): Icon key in ICONS, such as "hiking".
+        label (str): Text to display next to the icon.
+
+    Returns:
+        str: Streamlit text with the icon and label.
+
+    Raises:
+        KeyError: If the key is missing from ICONS.
+    """
     return f":material/{ICONS[key]}: {label}"
 
 
 def month_list(months):
-    """Write month numbers as short names, such as "Jul, Aug, Sep"."""
+    """Turn month numbers into short month names.
+
+    Args:
+        months (list[int]): Month numbers from 1 to 12, with January as 1.
+
+    Returns:
+        str: Month names in the given order, such as "Jul, Aug, Sep".
+    """
     return ", ".join(MONTH_NAMES[month - 1][:3] for month in months)
 
 
 def calendar_for(code):
-    """Get a park's average visits for January to December, or None if they aren't counted."""
+    """Get one park's monthly visit counts.
+
+    Args:
+        code (str): Park code, such as "mora".
+
+    Returns:
+        list[int] | None: Twelve monthly averages starting in January,
+            or None if the park has no monthly data.
+    """
     return parkmatch.crowd_calendar(load_monthly(), code)
 
 
 def sweet_spot_words(calendar):
-    """Say when to go in a few words, such as "June, 46% fewer people than July"."""
+    """Describe the suggested month and how it compares with the busiest month.
+
+    Args:
+        calendar (list[int]): Average visits from January to December.
+
+    Returns:
+        str: A suggestion such as "June, 46% fewer people than July".
+
+    Raises:
+        ValueError: If the calendar does not cover 12 months or has no visits.
+    """
     spot = parkmatch.sweet_spot(calendar)
     return (f"{MONTH_NAMES[spot['month'] - 1]}, {spot['fewer_percent']}% fewer people than "
             f"{MONTH_NAMES[spot['peak'] - 1]}")
 
 
 def readable(comparison):
-    """Make the comparison easier to read: park names on top, fees and visits in words."""
+    """Format the comparison table for the Compare tab.
+
+    Args:
+        comparison (pd.DataFrame): Table from compare_parks() with park codes as columns.
+
+    Returns:
+        pd.DataFrame: A new table with park names, formatted values, busiest months
+            and suggested months to visit.
+    """
     # Turn every cell into text, so numbers and words can sit in the same column.
     shown = comparison.fillna("unknown").astype(str)
     shown.columns = list(comparison.loc["full_name"])
@@ -191,7 +298,16 @@ def readable(comparison):
 
 
 def mark_best(shown, comparison):
-    """Color the park that does best in a row green, when there is a difference to show."""
+    """Highlight the best values in green when parks differ.
+
+    Args:
+        shown (pd.DataFrame): Formatted table from readable().
+        comparison (pd.DataFrame): Original table with numeric values.
+
+    Returns:
+        Styler: A pandas table highlighting the lowest fee, the most
+            campgrounds and the fewest visits.
+    """
     colors = pd.DataFrame("", index=shown.index, columns=shown.columns)
     for row, pick in BEST.items():
         values = pd.to_numeric(comparison.loc[row], errors="coerce").dropna()
@@ -205,7 +321,19 @@ def mark_best(shown, comparison):
 
 
 def crowd_chart(calendar, small=False):
-    """Draw visits by month: green for the three busiest months, orange for the sweet spot."""
+    """Build a bar chart of average visits by month.
+
+    Args:
+        calendar (list[int]): Average visits from January to December.
+        small (bool): Use a shorter chart without axes or a legend if True.
+
+    Returns:
+        alt.Chart: A chart with the suggested month in orange and other busy
+            months in green.
+
+    Raises:
+        ValueError: If the calendar does not cover 12 months or has no visits.
+    """
     busy = parkmatch.busiest_months(calendar)
     spot = parkmatch.sweet_spot(calendar)["month"]
     kinds = []
@@ -239,7 +367,18 @@ def crowd_chart(calendar, small=False):
 
 
 def hero_html(table, monthly):
-    """The photo header at the top of the page, with Mount Rainier behind it."""
+    """Build the banner at the top of the page.
+
+    Args:
+        table (pd.DataFrame): Parks including Mount Rainier and its photo URL.
+        monthly (pd.DataFrame): Monthly visits for parks with data.
+
+    Returns:
+        str: HTML for the banner with a photo and park counts.
+
+    Raises:
+        IndexError: If the table has no row for Mount Rainier.
+    """
     photo = table.loc[table["park_code"] == "mora", "image_url"].iloc[0]
     counted = monthly["park_code"].nunique()
     return f"""
@@ -258,7 +397,17 @@ def hero_html(table, monthly):
 
 
 def photo_html(park, height=190, chip=None, partial=False):
-    """A park's photo with its name on it. A green panel shows if the photo doesn't load."""
+    """Build a park photo with its name and location.
+
+    Args:
+        park (pd.Series): One row from the park table.
+        height (int): Photo height in pixels.
+        chip (str | None): Optional text in the corner of the photo.
+        partial (bool): Use the partial match color if True.
+
+    Returns:
+        str: HTML for the park photo and its labels.
+    """
     image = park["image_url"] if isinstance(park["image_url"], str) else ""
     about = [park["designation"], str(park["states"]).replace(",", ", ")]
     about = " · ".join(part for part in about if isinstance(part, str) and part)
@@ -274,7 +423,14 @@ def photo_html(park, height=190, chip=None, partial=False):
 
 
 def check_badges(checks):
-    """Show each check as a badge: green with a tick if the park passes it, gray if not."""
+    """Format each check as a badge.
+
+    Args:
+        checks (list[tuple[str, bool]]): Each label and whether the park passed.
+
+    Returns:
+        str: Streamlit Markdown with green badges for passes and gray badges for misses.
+    """
     badges = []
     for label, passed in checks:
         if passed:
@@ -285,14 +441,30 @@ def check_badges(checks):
 
 
 def visits_chip(park):
-    """The chip on a photo when there are no answers yet: the park's visits in 2025."""
+    """Create a photo label for the park's 2025 visits.
+
+    Args:
+        park (pd.Series): One park row with a visits field.
+
+    Returns:
+        tuple[str, bool]: The visit count or "Visits not counted", followed by
+            False to use the standard label color.
+    """
     if pd.isna(park["visits"]):
         return "Visits not counted", False
     return f"{short_number(park['visits'])} visits in 2025", False
 
 
 def match_chip(park):
-    """The chip on a match's photo: a full match, or how many checks it passes."""
+    """Summarize a park's match on its photo.
+
+    Args:
+        park (pd.Series): One park row with checks and visits.
+
+    Returns:
+        tuple[str, bool]: The label and whether the match is partial.
+            With no checks, the label shows visits instead.
+    """
     checks = park["checks"]
     if not checks:
         return visits_chip(park)
@@ -303,12 +475,27 @@ def match_chip(park):
 
 
 def open_park(code):
-    """Show this park in the "Up close" part of the Plan a trip tab."""
+    """Select a park for the "Up close" section of Plan a trip.
+
+    Args:
+        code (str): Park code selected on a card.
+
+    Returns:
+        None: Saves the code in st.session_state["plan_open"].
+    """
     st.session_state["plan_open"] = code
 
 
 def add_to_compare(name):
-    """Put a park on the Compare tab, which holds up to three."""
+    """Add a park to the Compare tab if there is room.
+
+    Args:
+        name (str): Full name of the park to add.
+
+    Returns:
+        None: Updates st.session_state["compare"] if fewer than three parks
+            are selected. Shows a message in either case.
+    """
     chosen = st.session_state.get("compare", [])
     if len(chosen) >= 3:
         st.toast("Compare holds three parks. Remove one on the Compare tab first.")
@@ -318,7 +505,16 @@ def add_to_compare(name):
 
 
 def compare_button(name, key, label="Compare"):
-    """A button that adds a park to the Compare tab, or says it's already there."""
+    """Show a button that adds a park to Compare when clicked.
+
+    Args:
+        name (str): Full name of the park.
+        key (str): Unique Streamlit key for this button.
+        label (str): Button text before the park is added.
+
+    Returns:
+        None: Displays the button. It reads "Added" and is disabled if already selected.
+    """
     added = name in st.session_state.get("compare", [])
     st.button("Added" if added else label, key=key, disabled=added,
               icon=":material/check:" if added else ":material/add:",
@@ -326,7 +522,17 @@ def compare_button(name, key, label="Compare"):
 
 
 def park_cards(parks, chip, show_checks):
-    """Show parks as photo cards, three in a row, each with its crowds by month."""
+    """Show park cards in rows of three.
+
+    Args:
+        parks (pd.DataFrame): Parks to display in their current order.
+        chip (Callable): Function that takes one park and returns its label
+            and a partial match flag.
+        show_checks (bool): Show the match badges if True.
+
+    Returns:
+        None: Displays photos, visit information and action buttons on the page.
+    """
     rows = [park for _, park in parks.iterrows()]
     for start in range(0, len(rows), 3):
         for column, park in zip(st.columns(3), rows[start:start + 3]):
@@ -349,7 +555,19 @@ def park_cards(parks, chip, show_checks):
 
 
 def show_park(table, code, where):
-    """Show one park up close: its photo, key numbers, when to go and what there is to do."""
+    """Show details for one park on the page.
+
+    Args:
+        table (pd.DataFrame): Park data from load_table().
+        code (str): Code of the park to show.
+        where (str): "plan" or "search" to give each tab a unique button key.
+
+    Returns:
+        None: Displays park details, visit data when available and an NPS link.
+
+    Raises:
+        IndexError: If the park code is missing from the table.
+    """
     park = table.loc[table["park_code"] == code].iloc[0]
     summary = parkmatch.park_summary(table, code)
     calendar = calendar_for(code)
