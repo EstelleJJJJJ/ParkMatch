@@ -30,8 +30,8 @@ see four groups:
   specific facilities, such as wheelchair access or accessible restrooms. Leo also needs a
   version of the map that works with a screen reader.
 
-None of them write code. They can use a website, fill in a form and read a map. Until the
-web page exists, the package is used from Python, mostly by our team and the instructors.
+Travelers can use ParkMatch through the Streamlit web page.
+Python users can also access the package directly.
 
 ## Data sources
 
