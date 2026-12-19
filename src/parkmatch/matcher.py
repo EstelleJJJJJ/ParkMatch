@@ -1,8 +1,12 @@
-"""Find, compare and look up parks.
+"""Find, rank, compare, and summarize parks.
 
-All functions take the table from parkmatch.build_park_table(). Activity and
-amenity names must be spelled the way the NPS data spells them, for example
-"Hiking" or "Restroom - Accessible".
+find_parks(), compare_parks(), search_parks(), and park_summary() use the
+table returned by parkmatch.build_park_table(). explain_match() takes a
+single row from that table.
+
+Activity and amenity names must match the NPS labels exactly, such as
+"Hiking" or "Restroom - Accessible". The functions leave the input data
+unchanged.
 """
 
 import pandas as pd
@@ -61,7 +65,8 @@ def explain_match(
         needs_campground: Whether the user asked for a campground.
 
     Returns:
-        A sentence such as "Has Hiking and Camping; entrance fee $15."
+        str: A sentence describing matched and missing features,
+            including fee and campground information when requested.
     """
     wanted = list(activities or []) + list(amenities or [])
     have = _features(row)
@@ -145,17 +150,21 @@ def find_parks(
 
 
 def compare_parks(table, codes) -> pd.DataFrame:
-    """Show two or more parks side by side, one column per park.
+    """Compare two or more parks in the requested order.
 
     Args:
-        table: The park table from build_park_table().
-        codes: Park codes, for example ["olym", "mora"].
+        table (pd.DataFrame): Park records from build_park_table().
+        codes (list[str]): At least two park codes in the desired column
+            order, for example ["olym", "mora"].
 
     Returns:
-        A DataFrame with the parks as columns and their details as rows.
+        pd.DataFrame: One column per requested park code and one row per
+            available field in COMPARE_COLUMNS order. Missing values are
+            preserved.
 
     Raises:
-        ValueError: If a park code is not in the table or fewer than 2 parks were selected.
+        ValueError: If fewer than two codes are supplied or any code is
+            missing from the table.
     """
     if len(codes) < 2:
         raise ValueError("Please select at least two parks.")
@@ -185,13 +194,15 @@ def park_summary(table, code: str) -> dict:
     """Collect the main facts about one park.
 
     Args:
-        table: The park table from build_park_table().
-        code: The park code, for example "olym".
+        table (pd.DataFrame): The park table from build_park_table().
+        code (str): The park code, for example "olym".
 
     Returns:
-        A dictionary with name, designation, states, description, url,
-        image_url, activities (a list), fee (a short phrase), campgrounds and
-        visits. Unknown values are None.
+        dict: A record with name, designation, states, description, url,
+            image_url, activities (list[str]), fee (str), campgrounds (int),
+            and visits (int or None). Missing designation, description, image
+            URL, or visit count is represented by None. Missing activities
+            produce an empty list. An unknown fee is "entrance fee unknown".
 
     Raises:
         ValueError: If the park code is not in the table.
