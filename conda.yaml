@@ -9,8 +9,10 @@ dependencies:
   - pip
   - setuptools
   - setuptools_scm>=8.1
+  - pytest
   - pytest-cov
   - ruff
   - folium
   - streamlit
   - streamlit-folium
+  - altair>=5
