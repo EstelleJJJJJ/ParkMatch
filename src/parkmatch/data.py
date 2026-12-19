@@ -16,7 +16,17 @@ DATA_DIR = files("parkmatch") / "data"
 
 
 def _read_csv(name: str) -> pd.DataFrame:
-    """Read one of the CSV files in the package's data folder."""
+   """Read a UTF-8 CSV file from the package's data folder.
+
+    Args:
+        name (str): File name relative to the data folder, such as "parks.csv".
+
+    Returns:
+        pd.DataFrame: The rows and columns read from the file.
+
+    Raises:
+        FileNotFoundError: If the requested file is missing.
+    """
     with DATA_DIR.joinpath(name).open("r", encoding="utf-8") as file:
         return pd.read_csv(file)
 
@@ -29,26 +39,38 @@ def load_parks() -> pd.DataFrame:
         longitude, url, description, image_url, activities, topics, amenities,
         campgrounds and entrance_fee. entrance_fee is 0 for fee-free parks and
         NaN when we don't know the fee.
+
+    Raises:
+        FileNotFoundError: If parks.csv is missing.
     """
     return _read_csv("parks.csv")
 
 
 def load_visits() -> pd.DataFrame:
-    """Load yearly recreation visits.
+    """Load annual recreation visits from the bundled visits.csv file.
 
     Returns:
-        DataFrame with park_code, year (2016 to 2025) and visits.
+        pd.DataFrame: One row per reported park and year from 2016 through
+            2025. Each row contains park_code, year and visits, the total
+            number of recreation visits to that park in that year.
+
+    Raises:
+        FileNotFoundError: If visits.csv is missing.
     """
     return _read_csv("visits.csv")
 
 
 def load_monthly_visits() -> pd.DataFrame:
-    """Load average recreation visits for each park and month.
+    """Load average monthly recreation visits from monthly_visits.csv.
 
     Returns:
-        DataFrame with park_code, month (1 for January to 12 for December) and
-        visits, the average for that month over 2022 to 2025. Parks the NPS
-        doesn't count are not in the table.
+        pd.DataFrame: One row per reported park and calendar month. The columns
+            are park_code, month (1 for January through 12 for December) and
+            visits (the average for that month over 2022 through 2025).
+            Parks without monthly visitor statistics are omitted.
+
+    Raises:
+        FileNotFoundError: If monthly_visits.csv is missing.
     """
     return _read_csv("monthly_visits.csv")
 
@@ -57,11 +79,14 @@ def build_park_table(year: int = 2025) -> pd.DataFrame:
     """Join the park table with one year of visits.
 
     Args:
-        year: The year of visits to add.
+        year(int): The year of visits to add.
 
     Returns:
         The park table with an extra visits column. Parks that the visitor
         statistics don't cover get NaN, not 0.
+
+    Raises:
+        FileNotFoundError: If parks.csv or visits.csv is missing.
     """
     parks = load_parks()
     visits = load_visits()
@@ -70,14 +95,20 @@ def build_park_table(year: int = 2025) -> pd.DataFrame:
 
 
 def split_list(value, sep: str = "|") -> list[str]:
-    """Turn a "|"-joined cell such as "Hiking|Camping" into a list.
+    """Split a single table cell into a list of strings.
 
     Args:
-        value: The cell value. Empty cells (NaN) give an empty list.
-        sep: The separator, "|" for lists such as activities and "," for states.
+        value (str | float | None): A cell such as "Hiking|Camping", a number,
+            or a missing value such as NaN or None.
+        sep (str): Delimiter between items. Defaults to "|" for activities
+            and amenities. Use "," for state codes.
 
     Returns:
-        The items as a list of strings.
+        list[str]: Items in their original order, or an empty list if the
+            cell is missing or contains an empty string.
+
+    Raises:
+        ValueError: If sep is an empty string and the cell has a value to split.
     """
     if pd.isna(value) or value == "":
         return []
@@ -94,6 +125,10 @@ def all_values(table: pd.DataFrame, column: str, sep: str = "|") -> list[str]:
 
     Returns:
         Each value once, in alphabetical order.
+
+    Raises:
+        KeyError: If the requested column is missing from the table.
+        ValueError: If sep is an empty string and a cell has a value to split.
     """
     values = set()
     for cell in table[column]:
