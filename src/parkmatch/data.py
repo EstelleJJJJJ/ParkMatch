@@ -16,7 +16,7 @@ DATA_DIR = files("parkmatch") / "data"
 
 
 def _read_csv(name: str) -> pd.DataFrame:
-   """Read a UTF-8 CSV file from the package's data folder.
+    """Read a UTF-8 CSV file from the package's data folder.
 
     Args:
         name (str): File name relative to the data folder, such as "parks.csv".
